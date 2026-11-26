@@ -43,7 +43,7 @@ import soundcard as sc
 
 warnings.filterwarnings("ignore", category=sc.SoundcardRuntimeWarning)
 
-VERSION = "1.4.0"
+VERSION = "1.4.1"
 # Where the updater looks for version.json (see build_update.ps1). Empty = updates
 # stay off until "update_url" is set in config.json. https only (http on localhost
 # is allowed for testing).

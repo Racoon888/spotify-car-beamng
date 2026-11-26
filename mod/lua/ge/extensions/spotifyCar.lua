@@ -127,9 +127,9 @@ S.bass=function(){
  S.an.getFloatTimeDomainData(S.bb);
  var s=0,n=S.bb.length;for(var i=0;i<n;i++)s+=S.bb[i]*S.bb[i];
  var r=Math.sqrt(s/n),t=Date.now(),beat=0;
- if(r>0.05&&r>S.bavg*1.35&&t-S.bl>140){beat=Math.min(1,(r-S.bavg)*5);S.bl=t;}
+ if(r>0.015&&r>S.bavg*1.3&&t-S.bl>130){beat=Math.min(1,(r-S.bavg)/Math.max(S.bavg,0.01)*1.5);S.bl=t;}
  S.bavg=S.bavg*0.92+r*0.08;
- var lv=Math.min(1,r*2.5);
+ var lv=Math.min(1,r*6);
  if(lv>0.05||beat>0)bngApi.engineLua("extensions.spotifyCar.onBass("+lv.toFixed(2)+","+beat.toFixed(2)+")");
 };
 S.build=function(){
@@ -156,7 +156,7 @@ S.build=function(){
   var inG=c.createGain();
   var oBody=c.createBiquadFilter();oBody.type='lowpass';oBody.Q.value=0.6;oBody.channelCountMode='explicit';oBody.channelCount=1;
   var oAir=c.createBiquadFilter();oAir.type='lowpass';oAir.frequency.value=18000;oAir.Q.value=0.5;
-  var mkPan=function(){var q=c.createPanner();q.panningModel='HRTF';q.distanceModel='inverse';q.refDistance=2.5;q.maxDistance=3000;q.rolloffFactor=1;return q;};
+  var mkPan=function(){var q=c.createPanner();q.panningModel='HRTF';q.distanceModel='inverse';q.refDistance=1.5;q.maxDistance=600;q.rolloffFactor=1.15;return q;};
   var oPan=mkPan();
   var oBG=c.createGain();oBG.gain.value=0.3;
   var oG=c.createGain();oG.gain.value=0;
@@ -536,7 +536,8 @@ end
 -- Car-speaker feel: inside the car it sounds like a head unit (band-limited,
 -- bass-boosted). With the camera away from the car it gets muffled and quieter,
 -- like hearing it through the body from outside.
-local FREE_CAMS = {free = true, path = true, observer = true, cinematic = true}
+-- cameras that ride with the car; any other (external roadside cam, free cam, path...) hears it from outside
+local CAR_CAMS = {driver = true, onboard = true, occupant = true, orbit = true, chase = true, relative = true}
 
 local function clamp01(x) return math.max(0, math.min(1, x)) end
 
@@ -590,7 +591,7 @@ local function updateCabin()
     local cn = ""
     pcall(function() cn = tostring(core_camera.getActiveCamName() or "") end)
     local okp, pv = pcall(function() return be:getPlayerVehicle(0) end)
-    local driving = okp and pv ~= nil and pv:getID() == veh:getID() and not FREE_CAMS[cn]
+    local driving = okp and pv ~= nil and pv:getID() == veh:getID() and CAR_CAMS[cn] == true
     local out = driving and 0 or clamp01((bd - 0.2) / 1.3)
     -- car position in camera space for Web Audio (x right, y up, z behind)
     local x, y, z = 0, 0, -1
@@ -917,7 +918,7 @@ function M.onBass(level, beat)
   local veh = musicVehicle()
   if not veh then return end
   local mul = BASS_BY_TYPE[(speaker or ""):match("^(%w+)") or ""] or 0.8
-  local dz = math.min(0.2, (0.02 * (tonumber(level) or 0) + 0.09 * (tonumber(beat) or 0)) * mul)
+  local dz = math.min(0.45, (0.05 * (tonumber(level) or 0) + 0.22 * (tonumber(beat) or 0)) * mul)
   if dz < 0.008 then return end
   kickSign = -kickSign
   local roll = dz * 0.5 * kickSign

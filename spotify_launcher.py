@@ -31,7 +31,7 @@ except Exception:  # tray is optional
 from PIL import Image, ImageDraw
 
 APP = "Spotify Car"
-APP_VERSION = "1.4.0"
+APP_VERSION = "1.4.1"
 DATA_DIR = os.path.join(os.environ.get("APPDATA", os.path.expanduser("~")), "SpotifyCar")
 CONFIG = os.path.join(DATA_DIR, "config.json")
 LOGFILE = os.path.join(DATA_DIR, "launcher.log")
