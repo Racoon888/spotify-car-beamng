@@ -15,9 +15,9 @@ $src = Join-Path $root 'spotify_bridge.py'
 (Get-Content $src -Raw) -replace 'VERSION = "[^"]*"', "VERSION = `"$Version`"" | Set-Content $src -Encoding utf8 -NoNewline
 Push-Location (Join-Path $root 'build_tmp')
 $ErrorActionPreference = 'Continue'   # PyInstaller logs to stderr; judge by exit code instead
-& $py -m PyInstaller --noconfirm --onefile --noconsole --name SpotifyCarBridge --collect-all soundcard --distpath ..\dist --workpath wk1 --specpath . ..\spotify_bridge.py *> $null
+& $py -m PyInstaller --noconfirm --onefile --noconsole --name SpotifyCarBridge --collect-all soundcard --hidden-import proc_capture --collect-submodules pycaw --collect-submodules comtypes --distpath ..\dist --workpath wk1 --specpath . ..\spotify_bridge.py *> $null
 if ($LASTEXITCODE -ne 0) { throw 'bridge build failed' }
-& $py -m PyInstaller --noconfirm --onefile --console   --name SpotifyCarSetup  --collect-all soundcard --distpath ..\dist --workpath wk2 --specpath . ..\spotify_bridge.py *> $null
+& $py -m PyInstaller --noconfirm --onefile --console   --name SpotifyCarSetup  --collect-all soundcard --hidden-import proc_capture --collect-submodules pycaw --collect-submodules comtypes --distpath ..\dist --workpath wk2 --specpath . ..\spotify_bridge.py *> $null
 if ($LASTEXITCODE -ne 0) { throw 'setup build failed' }
 & $py -m PyInstaller --noconfirm --onefile --noconsole --name SpotifyCarLauncher --icon ..\app.ico --hidden-import pystray._win32 --collect-all customtkinter --add-data "..\app.ico;." --distpath ..\dist --workpath wk3 --specpath . ..\spotify_launcher.py *> $null
 if ($LASTEXITCODE -ne 0) { throw 'launcher build failed' }

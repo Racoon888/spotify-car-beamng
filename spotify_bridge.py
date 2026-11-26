@@ -38,11 +38,12 @@ import zipfile
 import lameenc
 import numpy as np
 import psutil
+sys.coinit_flags = 0  # multithreaded COM for SoundCard, comtypes and pycaw alike
 import soundcard as sc
 
 warnings.filterwarnings("ignore", category=sc.SoundcardRuntimeWarning)
 
-VERSION = "1.3.0"
+VERSION = "1.4.0"
 # Where the updater looks for version.json (see build_update.ps1). Empty = updates
 # stay off until "update_url" is set in config.json. https only (http on localhost
 # is allowed for testing).
@@ -406,6 +407,89 @@ def capture_loop(get_speaker, pcm_q, stop):
             time.sleep(3)
 
 
+# ---------------------------------------------------------------- direct app capture
+# Windows 10 2004+ can record one program's audio wherever it plays ("process
+# loopback"), so no virtual cable or routing is needed. To keep Spotify off the
+# speakers meanwhile, its Windows volume is turned down while the bridge runs and
+# an automatic gain brings the captured signal back up; the volume is restored
+# when the bridge stops (launcher sends "quit").
+QUIET_VOL = 0.02
+_quiet = {"on": False, "saved": None}
+
+
+def app_capture_supported():
+    return sys.getwindowsversion().build >= 19041
+
+
+def spotify_sessions():
+    from pycaw.pycaw import AudioUtilities
+    return [s for s in AudioUtilities.GetAllSessions()
+            if s.Process and s.Process.name().lower() == "spotify.exe"]
+
+
+def quiet_spotify(on):
+    """Turn Spotify's own Windows volume down (on) or back to what it was (off)."""
+    try:
+        cfg = load_config()
+        for s in spotify_sessions():
+            v = s.SimpleAudioVolume
+            if on:
+                cur = v.GetMasterVolume()
+                if cur > QUIET_VOL * 1.5:
+                    if not cfg.get("spotify_vol"):
+                        cfg["spotify_vol"] = round(cur, 3)
+                        save_config(cfg)
+                    v.SetMasterVolume(QUIET_VOL, None)
+            else:
+                v.SetMasterVolume(float(cfg.get("spotify_vol") or 1.0), None)
+        if not on and cfg.get("spotify_vol"):
+            cfg.pop("spotify_vol", None)
+            save_config(cfg)
+        _quiet["on"] = on
+    except Exception as e:
+        log("Spotify volume change failed:", e)
+
+
+def app_capture_loop(pcm_q, stop):
+    import proc_capture
+    gain, env, last_check, quiet = 30.0, 0.0, 0.0, load_config().get("quiet_spotify", True) is not False
+    while not stop.is_set():
+        pid = proc_capture.root_pid("spotify.exe")
+        if not pid:
+            time.sleep(2)
+            continue
+        cap = proc_capture.ProcessCapture(pid)
+        try:
+            cap.start()
+            log("Capturing Spotify directly (pid %d)." % pid)
+            while not stop.is_set():
+                x = cap.read(0.1)
+                now = time.time()
+                if now - last_check > 2:
+                    last_check = now
+                    if not psutil.pid_exists(pid):
+                        break  # Spotify restarted: attach to the new one
+                    if quiet:
+                        quiet_spotify(True)  # also catches sessions that appeared later
+                if x is None:
+                    continue
+                if quiet:
+                    # slow automatic gain: Spotify's own volume curve makes the exact
+                    # attenuation unknown, so level the signal like a radio station
+                    r = float(np.sqrt((x ** 2).mean()))
+                    if r > 1e-5:
+                        env = env * 0.995 + r * 0.005 if env else r
+                        want = min(400.0, max(1.0, 0.12 / env))
+                        gain += (want - gain) * 0.02
+                    x = np.clip(x * gain, -1, 1)
+                pcm_q.put(x)
+        except Exception as e:
+            log("Direct capture stopped (%s). Retrying." % e)
+            time.sleep(2)
+        finally:
+            cap.stop()
+
+
 def encode_loop(pcm_q, hub, kbps, stop):
     """Real-time pace. WASAPI loopback delivers nothing while the device is
     silent, so silence is inserted to keep the stream flowing."""
@@ -443,6 +527,12 @@ def control_client(conn):
             while b"\n" in buf:
                 line, buf = buf.split(b"\n", 1)
                 cmd = line.decode("ascii", "ignore").strip()
+                if cmd == "quit":
+                    # sent by the launcher when BeamNG closes: give Spotify its volume back first
+                    if _quiet["on"]:
+                        quiet_spotify(False)
+                    log("Quit requested.")
+                    os._exit(0)
                 if cmd != "ping" and not press_media_key(cmd):
                     log("unknown command:", cmd)
                 last = 0.0  # refresh now-playing straight away
@@ -480,11 +570,15 @@ def main():
     ap.add_argument("--list", action="store_true", help="list output devices")
     ap.add_argument("--check-update", action="store_true", help="look for an update now and exit")
     ap.add_argument("--list-ids", action="store_true", help="print output devices as JSON (name + endpoint id)")
+    ap.add_argument("--restore-volume", action="store_true", help="give Spotify its Windows volume back and exit")
     ap.add_argument("--device", help="part of the output device name (overrides config)")
     ap.add_argument("--bitrate", type=int, default=192)
     args = ap.parse_args()
 
     exe = os.path.splitext(os.path.basename(sys.executable if getattr(sys, "frozen", False) else sys.argv[0]))[0]
+    if args.restore_volume:
+        quiet_spotify(False)
+        return
     if args.list_ids:
         print(json.dumps({"default": default_name(),
                           "devices": [{"name": s.name, "id": s.id} for s in sc.all_speakers()]}))
@@ -526,8 +620,13 @@ def main():
     stop = threading.Event()
     hub = Hub()
     pcm_q = queue.Queue(maxsize=64)
-    for fn, a in ((capture_loop, (get_speaker, pcm_q, stop)),
-                  (encode_loop, (pcm_q, hub, args.bitrate, stop))):
+    # Direct capture of Spotify (no cable) unless a device was forced or Windows is too old.
+    use_app = app_capture_supported() and not args.device and load_config().get("capture", "app") == "app"
+    first = (app_capture_loop, (pcm_q, stop)) if use_app else (capture_loop, (get_speaker, pcm_q, stop))
+    if not use_app:
+        log("Recording an output device (direct app capture %s)." %
+            ("turned off" if app_capture_supported() else "needs Windows 10 2004 or newer"))
+    for fn, a in (first, (encode_loop, (pcm_q, hub, args.bitrate, stop))):
         threading.Thread(target=fn, args=a, daemon=True).start()
     threading.Thread(target=accept_audio, args=(a_srv, hub), daemon=True).start()
     threading.Thread(target=accept_ctrl, args=(c_srv,), daemon=True).start()
@@ -537,6 +636,8 @@ def main():
             time.sleep(1)
     except KeyboardInterrupt:
         pass
+    if _quiet["on"]:
+        quiet_spotify(False)
     stop.set()
 
 

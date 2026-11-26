@@ -31,7 +31,7 @@ except Exception:  # tray is optional
 from PIL import Image, ImageDraw
 
 APP = "Spotify Car"
-APP_VERSION = "1.3.0"
+APP_VERSION = "1.4.0"
 DATA_DIR = os.path.join(os.environ.get("APPDATA", os.path.expanduser("~")), "SpotifyCar")
 CONFIG = os.path.join(DATA_DIR, "config.json")
 LOGFILE = os.path.join(DATA_DIR, "launcher.log")
@@ -100,6 +100,26 @@ def start_bridge():
         return
     subprocess.Popen([BRIDGE], cwd=HERE, env=dict(os.environ, PYINSTALLER_RESET_ENVIRONMENT="1"),
                      creationflags=NOWIN | 0x00000200)
+
+
+def stop_bridge():
+    """Ask the bridge to quit (it restores Spotify's volume); force it if it does not."""
+    try:
+        with socket.create_connection(("127.0.0.1", 8498), timeout=2) as s:
+            s.sendall(b"quit\n")
+    except OSError:
+        pass
+    for _ in range(30):
+        if not procs(("spotifycarbridge",)):
+            return
+        time.sleep(0.1)
+    for p in procs(("spotifycarbridge",)):
+        try:
+            p.terminate()
+        except psutil.Error:
+            pass
+    if os.path.exists(CLI):
+        run_hidden([CLI, "--restore-volume"], 20)
 
 
 def autostart_get():
@@ -288,9 +308,19 @@ class App:
         # device
         dv = card(r)
         dv.pack(fill="x", pady=8, **W)
-        ctk.CTkLabel(dv, text="Spotify plays to", font=("Segoe UI Semibold", 13),
+        ctk.CTkLabel(dv, text="How Spotify gets into the game", font=("Segoe UI Semibold", 13),
                      text_color=TXT).pack(anchor="w", padx=18, pady=(14, 0))
-        self.v_hint = ctk.CTkLabel(dv, text="Pick a second output, not the one your game uses.",
+        cfg0 = load_cfg()
+        self.o_direct = ctk.BooleanVar(value=(sys.getwindowsversion().build >= 19041) and cfg0.get("capture", "app") == "app")
+        self.o_quiet = ctk.BooleanVar(value=cfg0.get("quiet_spotify", True) is not False)
+        sw = dict(progress_color=ACC, button_color="#cfd5e3", button_hover_color="#ffffff", fg_color=OFF,
+                  font=("Segoe UI", 12), text_color=TXT)
+        ctk.CTkSwitch(dv, text="Capture Spotify directly (no virtual cable needed)", variable=self.o_direct,
+                      command=lambda: save_cfg(capture="app" if self.o_direct.get() else "device"),
+                      state="normal" if (sys.getwindowsversion().build >= 19041) else "disabled", **sw).pack(anchor="w", padx=18, pady=(10, 2))
+        ctk.CTkSwitch(dv, text="Keep Spotify off my speakers while BeamNG runs", variable=self.o_quiet,
+                      command=lambda: save_cfg(quiet_spotify=self.o_quiet.get()), **sw).pack(anchor="w", padx=18, pady=(6, 4))
+        self.v_hint = ctk.CTkLabel(dv, text="Fallback device (only used when direct capture is off):",
                                    font=("Segoe UI", 11), text_color=MUTED, anchor="w", wraplength=420, justify="left")
         self.v_hint.pack(fill="x", padx=18)
         row = ctk.CTkFrame(dv, fg_color="transparent")
@@ -432,6 +462,8 @@ class App:
             "Spotify Car setup",
             "Setup will:\n\n"
             "1. Install the Spotify Car mod into BeamNG.\n"
+            "On Windows 10 (2004+) / 11 that is all: Spotify is captured directly.\n"
+            "Only on older Windows:\n"
             "2. Find a virtual audio cable. If there is none, download VB-Cable (free, by VB-Audio) "
             "from vb-audio.com and install it. Windows will ask for admin permission.\n"
             "3. Save that device for the bridge and turn on start-with-Windows.\n"
@@ -495,7 +527,15 @@ class App:
                     shutil.copyfile(MODZIP, os.path.join(d, "spotify_car.zip"))
                 except OSError:
                     pass  # in use by a running game: it is already installed
-            # 2. virtual device
+            # 2. direct capture needs nothing else
+            if sys.getwindowsversion().build >= 19041:
+                save_cfg(capture="app", quiet_spotify=True, stop_with_game=True)
+                autostart_set(True)
+                self.q.put(("setdev", load_cfg().get("device", "")))
+                say("Done. Spotify is captured directly: no cable or routing needed. "
+                    "Press Launch BeamNG and play something in Spotify.")
+                return
+            # older Windows: virtual device
             say("Looking for a virtual audio cable...")
             dev = self._virtual(self._devices())
             if not dev:
@@ -536,11 +576,7 @@ class App:
                     start_bridge()  # it restarted itself for an update; bring it back
                 if not game and self.game_was_up:
                     if load_cfg().get("stop_with_game", True) is not False:
-                        for p in procs(("spotifycarbridge",)):
-                            try:
-                                p.terminate()
-                            except psutil.Error:
-                                pass
+                        stop_bridge()
                         log("BeamNG closed: bridge stopped")
                     self.started_by_us = False
                 self.game_was_up = game
