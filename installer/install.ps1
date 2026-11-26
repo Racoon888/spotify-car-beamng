@@ -26,15 +26,26 @@ Copy-Item (Join-Path $here 'spotify_car.zip') (Join-Path $mods 'spotify_car.zip'
 Write-Host "Mod installed:   $mods\spotify_car.zip"
 
 # 2. Bridge program
-Get-Process SpotifyCarBridge -ErrorAction SilentlyContinue | Stop-Process -Force
+Get-Process SpotifyCarBridge, SpotifyCarLauncher -ErrorAction SilentlyContinue | Stop-Process -Force
 Start-Sleep -Milliseconds 500
 New-Item -ItemType Directory -Force $dest | Out-Null
 Copy-Item (Join-Path $here 'bridge\*.exe') $dest -Force
 Write-Host "Bridge installed: $dest"
 
 # 3. Start with Windows (current user only, no admin needed)
-Set-ItemProperty -Path $run -Name 'SpotifyCarBridge' -Value ('"' + (Join-Path $dest 'SpotifyCarBridge.exe') + '"')
-Write-Host 'Bridge will start with Windows.'
+Copy-Item (Join-Path $here 'spotify_car.zip') (Join-Path $dest 'spotify_car.zip') -Force   # for "Install / repair mod"
+Remove-ItemProperty -Path $run -Name 'SpotifyCarBridge' -ErrorAction SilentlyContinue   # older versions
+Set-ItemProperty -Path $run -Name 'SpotifyCarLauncher' -Value ('"' + (Join-Path $dest 'SpotifyCarLauncher.exe') + '" --minimized')
+Write-Host 'The Spotify Car app starts with Windows (tray) and starts the bridge whenever BeamNG opens.'
+
+# Start Menu + Desktop shortcuts
+$sh = New-Object -ComObject WScript.Shell
+foreach ($dir in @([Environment]::GetFolderPath('Programs'), [Environment]::GetFolderPath('Desktop'))) {
+    $lnk = $sh.CreateShortcut((Join-Path $dir 'Spotify Car.lnk'))
+    $lnk.TargetPath = Join-Path $dest 'SpotifyCarLauncher.exe'
+    $lnk.WorkingDirectory = $dest
+    $lnk.Save()
+}
 Write-Host ''
 
 # 4. Choose the output device
@@ -47,8 +58,9 @@ if (-not (Test-Path $cfg)) {
     Write-Host "  $dest"
 }
 
-# 5. Start now
-Start-Process (Join-Path $dest 'SpotifyCarBridge.exe')
+# 5. Start now (the launcher starts the bridge as soon as BeamNG is running)
+Start-Process (Join-Path $dest 'SpotifyCarLauncher.exe')   # opens the app window
+if (Get-Process 'BeamNG.drive*' -ErrorAction SilentlyContinue) { Start-Process (Join-Path $dest 'SpotifyCarBridge.exe') }
 Write-Host ''
 Write-Host 'Done. Start BeamNG, enable "Spotify Car" in the Repository/Mods list if it is not on,' -ForegroundColor Green
 Write-Host 'then press Shift+I in game. Controls are listed in README.txt.' -ForegroundColor Green

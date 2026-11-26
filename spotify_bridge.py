@@ -42,7 +42,7 @@ import soundcard as sc
 
 warnings.filterwarnings("ignore", category=sc.SoundcardRuntimeWarning)
 
-VERSION = "1.0.0"
+VERSION = "1.2.0"
 # Where the updater looks for version.json (see build_update.ps1). Empty = updates
 # stay off until "update_url" is set in config.json. https only (http on localhost
 # is allowed for testing).
@@ -102,12 +102,15 @@ def save_config(cfg):
 # next time the bridge starts (never in the middle of a drive).
 INSTALL_DIR = os.path.dirname(sys.executable) if getattr(sys, "frozen", False) else None
 UPD_DIR = os.path.join(DATA_DIR, "update")
-UPD_FILES = ("SpotifyCarBridge.exe", "SpotifyCarSetup.exe", "spotify_car.zip")
+UPD_FILES = ("SpotifyCarBridge.exe", "SpotifyCarSetup.exe", "SpotifyCarLauncher.exe", "spotify_car.zip")
 UPD_PS1 = r"""param([int]$BridgePid, [string]$Install, [string]$New, [string]$Upd)
 $ErrorActionPreference = 'SilentlyContinue'
 try { Wait-Process -Id $BridgePid -Timeout 20 } catch {}
 Start-Sleep -Milliseconds 500
-foreach ($n in 'SpotifyCarBridge.exe','SpotifyCarSetup.exe') {
+$hadLauncher = [bool](Get-Process SpotifyCarLauncher)
+Get-Process SpotifyCarLauncher | Stop-Process -Force
+Start-Sleep -Milliseconds 500
+foreach ($n in 'SpotifyCarBridge.exe','SpotifyCarSetup.exe','SpotifyCarLauncher.exe') {
   $src = Join-Path $New $n
   if (Test-Path $src) {
     for ($i=0; $i -lt 10; $i++) {
@@ -124,6 +127,7 @@ if (Test-Path $mod) {
 }
 Remove-Item $Upd -Recurse -Force
 Start-Process (Join-Path $Install 'SpotifyCarBridge.exe')
+if ($hadLauncher) { Start-Process (Join-Path $Install 'SpotifyCarLauncher.exe') -ArgumentList '--minimized' }
 """
 
 
@@ -474,12 +478,21 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--setup", action="store_true", help="choose the device interactively")
     ap.add_argument("--list", action="store_true", help="list output devices")
+    ap.add_argument("--check-update", action="store_true", help="look for an update now and exit")
     ap.add_argument("--device", help="part of the output device name (overrides config)")
     ap.add_argument("--bitrate", type=int, default=192)
     args = ap.parse_args()
 
     exe = os.path.splitext(os.path.basename(sys.executable if getattr(sys, "frozen", False) else sys.argv[0]))[0]
-    if args.setup or exe.lower().endswith("setup"):
+    if args.check_update:
+        # No update_url set in config: say so instead of "up to date".
+        try:
+            v = check_update(load_config())
+            print("UPDATE %s" % v if v else "UPTODATE %s" % VERSION)
+        except Exception as e:
+            print("ERROR %s" % e)
+        return
+    if args.setup or (exe.lower().endswith("setup") and not args.list):
         return setup()
     if args.list:
         print("Output devices:")

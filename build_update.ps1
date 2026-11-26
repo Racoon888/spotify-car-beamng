@@ -6,7 +6,7 @@
 param([Parameter(Mandatory)][string]$Version, [Parameter(Mandatory)][string]$BaseUrl, [string]$Notes = '')
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
-$py = if ($env:PYTHON) { $env:PYTHON } else { 'python' }
+$py = 'C:\Users\Racoon\.agent-reach-venv\Scripts\python.exe'
 
 # 1. stamp version, rebuild both exes
 $src = Join-Path $root 'spotify_bridge.py'
@@ -17,6 +17,8 @@ $ErrorActionPreference = 'Continue'   # PyInstaller logs to stderr; judge by exi
 if ($LASTEXITCODE -ne 0) { throw 'bridge build failed' }
 & $py -m PyInstaller --noconfirm --onefile --console   --name SpotifyCarSetup  --collect-all soundcard --distpath ..\dist --workpath wk2 --specpath . ..\spotify_bridge.py *> $null
 if ($LASTEXITCODE -ne 0) { throw 'setup build failed' }
+& $py -m PyInstaller --noconfirm --onefile --noconsole --name SpotifyCarLauncher --icon ..\app.ico --hidden-import pystray._win32 --distpath ..\dist --workpath wk3 --specpath . ..\spotify_launcher.py *> $null
+if ($LASTEXITCODE -ne 0) { throw 'launcher build failed' }
 $ErrorActionPreference = 'Stop'
 Pop-Location
 
