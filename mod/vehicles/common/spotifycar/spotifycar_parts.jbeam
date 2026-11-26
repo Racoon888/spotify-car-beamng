@@ -1,0 +1,4522 @@
+{
+ "spotifycar_spk_FL_paper4": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "4-inch paper cones (front left door)",
+   "value": 40
+  },
+  "slotType": "spotifycar_speaker_FL"
+ },
+ "spotifycar_spk_FL_coax65": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "6.5-inch coaxials (front left door)",
+   "value": 90
+  },
+  "slotType": "spotifycar_speaker_FL"
+ },
+ "spotifycar_spk_FL_oval69": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "6x9 ovals (front left door)",
+   "value": 120
+  },
+  "slotType": "spotifycar_speaker_FL"
+ },
+ "spotifycar_spk_FL_comp": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Component set (front left door)",
+   "value": 260
+  },
+  "slotType": "spotifycar_speaker_FL"
+ },
+ "spotifycar_spk_FL_ribbon": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Ribbon tweeters (front left door)",
+   "value": 420
+  },
+  "slotType": "spotifycar_speaker_FL"
+ },
+ "spotifycar_spk_FL_horn": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Horn tweeters (front left door)",
+   "value": 300
+  },
+  "slotType": "spotifycar_speaker_FL"
+ },
+ "spotifycar_spk_FL_subcombo": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Subwoofer combo (front left door)",
+   "value": 380
+  },
+  "slotType": "spotifycar_speaker_FL"
+ },
+ "spotifycar_spk_FL_fullrange": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Full-range singles (front left door)",
+   "value": 150
+  },
+  "slotType": "spotifycar_speaker_FL"
+ },
+ "spotifycar_spk_FL_factory": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Cheap factory drivers (front left door)",
+   "value": 30
+  },
+  "slotType": "spotifycar_speaker_FL"
+ },
+ "spotifycar_spk_FL_monitor": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Studio monitors (front left door)",
+   "value": 600
+  },
+  "slotType": "spotifycar_speaker_FL"
+ },
+ "spotifycar_spk_FR_paper4": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "4-inch paper cones (front right door)",
+   "value": 40
+  },
+  "slotType": "spotifycar_speaker_FR"
+ },
+ "spotifycar_spk_FR_coax65": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "6.5-inch coaxials (front right door)",
+   "value": 90
+  },
+  "slotType": "spotifycar_speaker_FR"
+ },
+ "spotifycar_spk_FR_oval69": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "6x9 ovals (front right door)",
+   "value": 120
+  },
+  "slotType": "spotifycar_speaker_FR"
+ },
+ "spotifycar_spk_FR_comp": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Component set (front right door)",
+   "value": 260
+  },
+  "slotType": "spotifycar_speaker_FR"
+ },
+ "spotifycar_spk_FR_ribbon": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Ribbon tweeters (front right door)",
+   "value": 420
+  },
+  "slotType": "spotifycar_speaker_FR"
+ },
+ "spotifycar_spk_FR_horn": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Horn tweeters (front right door)",
+   "value": 300
+  },
+  "slotType": "spotifycar_speaker_FR"
+ },
+ "spotifycar_spk_FR_subcombo": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Subwoofer combo (front right door)",
+   "value": 380
+  },
+  "slotType": "spotifycar_speaker_FR"
+ },
+ "spotifycar_spk_FR_fullrange": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Full-range singles (front right door)",
+   "value": 150
+  },
+  "slotType": "spotifycar_speaker_FR"
+ },
+ "spotifycar_spk_FR_factory": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Cheap factory drivers (front right door)",
+   "value": 30
+  },
+  "slotType": "spotifycar_speaker_FR"
+ },
+ "spotifycar_spk_FR_monitor": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Studio monitors (front right door)",
+   "value": 600
+  },
+  "slotType": "spotifycar_speaker_FR"
+ },
+ "spotifycar_spk_RL_paper4": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "4-inch paper cones (rear left door)",
+   "value": 40
+  },
+  "slotType": "spotifycar_speaker_RL"
+ },
+ "spotifycar_spk_RL_coax65": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "6.5-inch coaxials (rear left door)",
+   "value": 90
+  },
+  "slotType": "spotifycar_speaker_RL"
+ },
+ "spotifycar_spk_RL_oval69": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "6x9 ovals (rear left door)",
+   "value": 120
+  },
+  "slotType": "spotifycar_speaker_RL"
+ },
+ "spotifycar_spk_RL_comp": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Component set (rear left door)",
+   "value": 260
+  },
+  "slotType": "spotifycar_speaker_RL"
+ },
+ "spotifycar_spk_RL_ribbon": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Ribbon tweeters (rear left door)",
+   "value": 420
+  },
+  "slotType": "spotifycar_speaker_RL"
+ },
+ "spotifycar_spk_RL_horn": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Horn tweeters (rear left door)",
+   "value": 300
+  },
+  "slotType": "spotifycar_speaker_RL"
+ },
+ "spotifycar_spk_RL_subcombo": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Subwoofer combo (rear left door)",
+   "value": 380
+  },
+  "slotType": "spotifycar_speaker_RL"
+ },
+ "spotifycar_spk_RL_fullrange": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Full-range singles (rear left door)",
+   "value": 150
+  },
+  "slotType": "spotifycar_speaker_RL"
+ },
+ "spotifycar_spk_RL_factory": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Cheap factory drivers (rear left door)",
+   "value": 30
+  },
+  "slotType": "spotifycar_speaker_RL"
+ },
+ "spotifycar_spk_RL_monitor": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Studio monitors (rear left door)",
+   "value": 600
+  },
+  "slotType": "spotifycar_speaker_RL"
+ },
+ "spotifycar_spk_RR_paper4": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "4-inch paper cones (rear right door)",
+   "value": 40
+  },
+  "slotType": "spotifycar_speaker_RR"
+ },
+ "spotifycar_spk_RR_coax65": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "6.5-inch coaxials (rear right door)",
+   "value": 90
+  },
+  "slotType": "spotifycar_speaker_RR"
+ },
+ "spotifycar_spk_RR_oval69": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "6x9 ovals (rear right door)",
+   "value": 120
+  },
+  "slotType": "spotifycar_speaker_RR"
+ },
+ "spotifycar_spk_RR_comp": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Component set (rear right door)",
+   "value": 260
+  },
+  "slotType": "spotifycar_speaker_RR"
+ },
+ "spotifycar_spk_RR_ribbon": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Ribbon tweeters (rear right door)",
+   "value": 420
+  },
+  "slotType": "spotifycar_speaker_RR"
+ },
+ "spotifycar_spk_RR_horn": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Horn tweeters (rear right door)",
+   "value": 300
+  },
+  "slotType": "spotifycar_speaker_RR"
+ },
+ "spotifycar_spk_RR_subcombo": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Subwoofer combo (rear right door)",
+   "value": 380
+  },
+  "slotType": "spotifycar_speaker_RR"
+ },
+ "spotifycar_spk_RR_fullrange": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Full-range singles (rear right door)",
+   "value": 150
+  },
+  "slotType": "spotifycar_speaker_RR"
+ },
+ "spotifycar_spk_RR_factory": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Cheap factory drivers (rear right door)",
+   "value": 30
+  },
+  "slotType": "spotifycar_speaker_RR"
+ },
+ "spotifycar_spk_RR_monitor": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Studio monitors (rear right door)",
+   "value": 600
+  },
+  "slotType": "spotifycar_speaker_RR"
+ },
+ "spotifycar_radio_stock": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Head unit: Stock head unit",
+   "value": 150
+  },
+  "slotType": "spotifycar_radio"
+ },
+ "spotifycar_radio_premium": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Head unit: Premium hi-fi",
+   "value": 150
+  },
+  "slotType": "spotifycar_radio"
+ },
+ "spotifycar_radio_budget": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Head unit: Budget mono",
+   "value": 150
+  },
+  "slotType": "spotifycar_radio"
+ },
+ "spotifycar_radio_bass": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Head unit: Bass boosted",
+   "value": 150
+  },
+  "slotType": "spotifycar_radio"
+ },
+ "spotifycar_radio_tape": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Head unit: Old tape deck",
+   "value": 150
+  },
+  "slotType": "spotifycar_radio"
+ },
+ "spotifycar_radio_am": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Head unit: Vintage AM radio",
+   "value": 150
+  },
+  "slotType": "spotifycar_radio"
+ },
+ "spotifycar_radio_tube50s": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Head unit: 1950s tube radio",
+   "value": 150
+  },
+  "slotType": "spotifycar_radio"
+ },
+ "spotifycar_radio_trans60s": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Head unit: 1960s transistor",
+   "value": 150
+  },
+  "slotType": "spotifycar_radio"
+ },
+ "spotifycar_radio_track70s": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Head unit: 1970s 8-track",
+   "value": 150
+  },
+  "slotType": "spotifycar_radio"
+ },
+ "spotifycar_radio_fm70s": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Head unit: 1970s FM cruiser",
+   "value": 150
+  },
+  "slotType": "spotifycar_radio"
+ },
+ "spotifycar_radio_cass80s": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Head unit: 1980s cassette deck",
+   "value": 150
+  },
+  "slotType": "spotifycar_radio"
+ },
+ "spotifycar_radio_boom80s": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Head unit: 1980s boom stereo",
+   "value": 150
+  },
+  "slotType": "spotifycar_radio"
+ },
+ "spotifycar_radio_cd90s": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Head unit: 1990s CD head unit",
+   "value": 150
+  },
+  "slotType": "spotifycar_radio"
+ },
+ "spotifycar_radio_cannon90s": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Head unit: 1990s bass cannon",
+   "value": 150
+  },
+  "slotType": "spotifycar_radio"
+ },
+ "spotifycar_radio_flat00s": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Head unit: 2000s aftermarket flat",
+   "value": 150
+  },
+  "slotType": "spotifycar_radio"
+ },
+ "spotifycar_radio_vee00s": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Head unit: 2000s V-shaped loud",
+   "value": 150
+  },
+  "slotType": "spotifycar_radio"
+ },
+ "spotifycar_radio_touch": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Head unit: Modern touchscreen",
+   "value": 150
+  },
+  "slotType": "spotifycar_radio"
+ },
+ "spotifycar_radio_audiophile": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Head unit: Audiophile reference",
+   "value": 150
+  },
+  "slotType": "spotifycar_radio"
+ },
+ "spotifycar_radio_studio": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Head unit: Studio monitor",
+   "value": 150
+  },
+  "slotType": "spotifycar_radio"
+ },
+ "spotifycar_radio_concert": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Head unit: Concert hall",
+   "value": 150
+  },
+  "slotType": "spotifycar_radio"
+ },
+ "spotifycar_radio_club": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Head unit: Club PA",
+   "value": 150
+  },
+  "slotType": "spotifycar_radio"
+ },
+ "spotifycar_radio_bright": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Head unit: Bright and crisp",
+   "value": 150
+  },
+  "slotType": "spotifycar_radio"
+ },
+ "spotifycar_radio_warm": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Head unit: Warm and smooth",
+   "value": 150
+  },
+  "slotType": "spotifycar_radio"
+ },
+ "spotifycar_radio_vocal": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Head unit: Vocal boost",
+   "value": 150
+  },
+  "slotType": "spotifycar_radio"
+ },
+ "spotifycar_radio_speech": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Head unit: Podcast and speech",
+   "value": 150
+  },
+  "slotType": "spotifycar_radio"
+ },
+ "spotifycar_radio_loudness": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Head unit: Loudness contour",
+   "value": 150
+  },
+  "slotType": "spotifycar_radio"
+ },
+ "spotifycar_radio_lofi": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Head unit: Lo-fi radio",
+   "value": 150
+  },
+  "slotType": "spotifycar_radio"
+ },
+ "spotifycar_radio_cb": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Head unit: CB radio",
+   "value": 150
+  },
+  "slotType": "spotifycar_radio"
+ },
+ "spotifycar_radio_scanner": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Head unit: Police scanner",
+   "value": 150
+  },
+  "slotType": "spotifycar_radio"
+ },
+ "spotifycar_radio_phone": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Head unit: Telephone",
+   "value": 150
+  },
+  "slotType": "spotifycar_radio"
+ },
+ "spotifycar_radio_trunk": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Head unit: Muffled trunk",
+   "value": 150
+  },
+  "slotType": "spotifycar_radio"
+ },
+ "spotifycar_radio_underwater": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Head unit: Underwater",
+   "value": 150
+  },
+  "slotType": "spotifycar_radio"
+ },
+ "spotifycar_radio_megaphone": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Head unit: Megaphone",
+   "value": 150
+  },
+  "slotType": "spotifycar_radio"
+ },
+ "spotifycar_radio_tinny": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Head unit: Tinny laptop speaker",
+   "value": 150
+  },
+  "slotType": "spotifycar_radio"
+ },
+ "spotifycar_radio_truckstop": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Head unit: Truck-stop AM",
+   "value": 150
+  },
+  "slotType": "spotifycar_radio"
+ },
+ "spotifycar_radio_rally": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Head unit: Rally comms",
+   "value": 150
+  },
+  "slotType": "spotifycar_radio"
+ },
+ "spotifycar_radio_sportscar": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Head unit: Sports car, mids cut",
+   "value": 150
+  },
+  "slotType": "spotifycar_radio"
+ },
+ "spotifycar_radio_lounge": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Head unit: Luxury lounge",
+   "value": 150
+  },
+  "slotType": "spotifycar_radio"
+ },
+ "spotifycar_radio_lowrider": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Head unit: Low-rider thump",
+   "value": 150
+  },
+  "slotType": "spotifycar_radio"
+ },
+ "spotifycar_radio_spl": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Head unit: Competition SPL",
+   "value": 150
+  },
+  "slotType": "spotifycar_radio"
+ },
+ "spotifycar_radio_dusty80s": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Head unit: Dusty 80s unit",
+   "value": 150
+  },
+  "slotType": "spotifycar_radio"
+ },
+ "spotifycar_radio_blown": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Head unit: Blown speakers",
+   "value": 150
+  },
+  "slotType": "spotifycar_radio"
+ },
+ "spotifycar_radio_vinyl": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Head unit: Vinyl warmth",
+   "value": 150
+  },
+  "slotType": "spotifycar_radio"
+ },
+ "spotifycar_radio_tubeamp": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Head unit: Tube amp warm",
+   "value": 150
+  },
+  "slotType": "spotifycar_radio"
+ },
+ "spotifycar_radio_digital": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Head unit: Digital crisp",
+   "value": 150
+  },
+  "slotType": "spotifycar_radio"
+ },
+ "spotifycar_radio_space": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Head unit: Space-age",
+   "value": 150
+  },
+  "slotType": "spotifycar_radio"
+ },
+ "spotifycar_radio_arcade": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Head unit: Arcade cabinet",
+   "value": 150
+  },
+  "slotType": "spotifycar_radio"
+ },
+ "spotifycar_radio_synthwave": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Head unit: Retro-future synthwave",
+   "value": 150
+  },
+  "slotType": "spotifycar_radio"
+ },
+ "spotifycar_radio_jukebox": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Head unit: Mono jukebox",
+   "value": 150
+  },
+  "slotType": "spotifycar_radio"
+ },
+ "spotifycar_radio_fuzz": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Head unit: Fuzz box",
+   "value": 150
+  },
+  "slotType": "spotifycar_radio"
+ },
+ "spotifycar_nav_stock": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Nav / head unit: Stock head unit",
+   "value": 400
+  },
+  "slotType": "gps",
+  "controller": [
+   [
+    "fileName"
+   ],
+   [
+    "beamNavigator"
+   ]
+  ],
+  "flexbodies": [
+   [
+    "mesh",
+    "[group]:",
+    "nonFlexMaterials"
+   ],
+   [
+    "suctionmount",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gpsholder",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gps",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ]
+  ],
+  "glowMap": {
+   "screen_gps": {
+    "simpleFunction": {
+     "ignitionLevel": 0.1,
+     "lowhighbeam": 1
+    },
+    "off": "screen_off",
+    "on": "screen_gps",
+    "on_intense": "screen_gps_dim"
+   }
+  }
+ },
+ "spotifycar_nav_premium": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Nav / head unit: Premium hi-fi",
+   "value": 400
+  },
+  "slotType": "gps",
+  "controller": [
+   [
+    "fileName"
+   ],
+   [
+    "beamNavigator"
+   ]
+  ],
+  "flexbodies": [
+   [
+    "mesh",
+    "[group]:",
+    "nonFlexMaterials"
+   ],
+   [
+    "suctionmount",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gpsholder",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gps",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ]
+  ],
+  "glowMap": {
+   "screen_gps": {
+    "simpleFunction": {
+     "ignitionLevel": 0.1,
+     "lowhighbeam": 1
+    },
+    "off": "screen_off",
+    "on": "screen_gps",
+    "on_intense": "screen_gps_dim"
+   }
+  }
+ },
+ "spotifycar_nav_budget": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Nav / head unit: Budget mono",
+   "value": 400
+  },
+  "slotType": "gps",
+  "controller": [
+   [
+    "fileName"
+   ],
+   [
+    "beamNavigator"
+   ]
+  ],
+  "flexbodies": [
+   [
+    "mesh",
+    "[group]:",
+    "nonFlexMaterials"
+   ],
+   [
+    "suctionmount",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gpsholder",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gps",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ]
+  ],
+  "glowMap": {
+   "screen_gps": {
+    "simpleFunction": {
+     "ignitionLevel": 0.1,
+     "lowhighbeam": 1
+    },
+    "off": "screen_off",
+    "on": "screen_gps",
+    "on_intense": "screen_gps_dim"
+   }
+  }
+ },
+ "spotifycar_nav_bass": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Nav / head unit: Bass boosted",
+   "value": 400
+  },
+  "slotType": "gps",
+  "controller": [
+   [
+    "fileName"
+   ],
+   [
+    "beamNavigator"
+   ]
+  ],
+  "flexbodies": [
+   [
+    "mesh",
+    "[group]:",
+    "nonFlexMaterials"
+   ],
+   [
+    "suctionmount",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gpsholder",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gps",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ]
+  ],
+  "glowMap": {
+   "screen_gps": {
+    "simpleFunction": {
+     "ignitionLevel": 0.1,
+     "lowhighbeam": 1
+    },
+    "off": "screen_off",
+    "on": "screen_gps",
+    "on_intense": "screen_gps_dim"
+   }
+  }
+ },
+ "spotifycar_nav_tape": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Nav / head unit: Old tape deck",
+   "value": 400
+  },
+  "slotType": "gps",
+  "controller": [
+   [
+    "fileName"
+   ],
+   [
+    "beamNavigator"
+   ]
+  ],
+  "flexbodies": [
+   [
+    "mesh",
+    "[group]:",
+    "nonFlexMaterials"
+   ],
+   [
+    "suctionmount",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gpsholder",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gps",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ]
+  ],
+  "glowMap": {
+   "screen_gps": {
+    "simpleFunction": {
+     "ignitionLevel": 0.1,
+     "lowhighbeam": 1
+    },
+    "off": "screen_off",
+    "on": "screen_gps",
+    "on_intense": "screen_gps_dim"
+   }
+  }
+ },
+ "spotifycar_nav_am": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Nav / head unit: Vintage AM radio",
+   "value": 400
+  },
+  "slotType": "gps",
+  "controller": [
+   [
+    "fileName"
+   ],
+   [
+    "beamNavigator"
+   ]
+  ],
+  "flexbodies": [
+   [
+    "mesh",
+    "[group]:",
+    "nonFlexMaterials"
+   ],
+   [
+    "suctionmount",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gpsholder",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gps",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ]
+  ],
+  "glowMap": {
+   "screen_gps": {
+    "simpleFunction": {
+     "ignitionLevel": 0.1,
+     "lowhighbeam": 1
+    },
+    "off": "screen_off",
+    "on": "screen_gps",
+    "on_intense": "screen_gps_dim"
+   }
+  }
+ },
+ "spotifycar_nav_tube50s": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Nav / head unit: 1950s tube radio",
+   "value": 400
+  },
+  "slotType": "gps",
+  "controller": [
+   [
+    "fileName"
+   ],
+   [
+    "beamNavigator"
+   ]
+  ],
+  "flexbodies": [
+   [
+    "mesh",
+    "[group]:",
+    "nonFlexMaterials"
+   ],
+   [
+    "suctionmount",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gpsholder",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gps",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ]
+  ],
+  "glowMap": {
+   "screen_gps": {
+    "simpleFunction": {
+     "ignitionLevel": 0.1,
+     "lowhighbeam": 1
+    },
+    "off": "screen_off",
+    "on": "screen_gps",
+    "on_intense": "screen_gps_dim"
+   }
+  }
+ },
+ "spotifycar_nav_trans60s": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Nav / head unit: 1960s transistor",
+   "value": 400
+  },
+  "slotType": "gps",
+  "controller": [
+   [
+    "fileName"
+   ],
+   [
+    "beamNavigator"
+   ]
+  ],
+  "flexbodies": [
+   [
+    "mesh",
+    "[group]:",
+    "nonFlexMaterials"
+   ],
+   [
+    "suctionmount",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gpsholder",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gps",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ]
+  ],
+  "glowMap": {
+   "screen_gps": {
+    "simpleFunction": {
+     "ignitionLevel": 0.1,
+     "lowhighbeam": 1
+    },
+    "off": "screen_off",
+    "on": "screen_gps",
+    "on_intense": "screen_gps_dim"
+   }
+  }
+ },
+ "spotifycar_nav_track70s": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Nav / head unit: 1970s 8-track",
+   "value": 400
+  },
+  "slotType": "gps",
+  "controller": [
+   [
+    "fileName"
+   ],
+   [
+    "beamNavigator"
+   ]
+  ],
+  "flexbodies": [
+   [
+    "mesh",
+    "[group]:",
+    "nonFlexMaterials"
+   ],
+   [
+    "suctionmount",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gpsholder",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gps",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ]
+  ],
+  "glowMap": {
+   "screen_gps": {
+    "simpleFunction": {
+     "ignitionLevel": 0.1,
+     "lowhighbeam": 1
+    },
+    "off": "screen_off",
+    "on": "screen_gps",
+    "on_intense": "screen_gps_dim"
+   }
+  }
+ },
+ "spotifycar_nav_fm70s": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Nav / head unit: 1970s FM cruiser",
+   "value": 400
+  },
+  "slotType": "gps",
+  "controller": [
+   [
+    "fileName"
+   ],
+   [
+    "beamNavigator"
+   ]
+  ],
+  "flexbodies": [
+   [
+    "mesh",
+    "[group]:",
+    "nonFlexMaterials"
+   ],
+   [
+    "suctionmount",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gpsholder",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gps",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ]
+  ],
+  "glowMap": {
+   "screen_gps": {
+    "simpleFunction": {
+     "ignitionLevel": 0.1,
+     "lowhighbeam": 1
+    },
+    "off": "screen_off",
+    "on": "screen_gps",
+    "on_intense": "screen_gps_dim"
+   }
+  }
+ },
+ "spotifycar_nav_cass80s": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Nav / head unit: 1980s cassette deck",
+   "value": 400
+  },
+  "slotType": "gps",
+  "controller": [
+   [
+    "fileName"
+   ],
+   [
+    "beamNavigator"
+   ]
+  ],
+  "flexbodies": [
+   [
+    "mesh",
+    "[group]:",
+    "nonFlexMaterials"
+   ],
+   [
+    "suctionmount",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gpsholder",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gps",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ]
+  ],
+  "glowMap": {
+   "screen_gps": {
+    "simpleFunction": {
+     "ignitionLevel": 0.1,
+     "lowhighbeam": 1
+    },
+    "off": "screen_off",
+    "on": "screen_gps",
+    "on_intense": "screen_gps_dim"
+   }
+  }
+ },
+ "spotifycar_nav_boom80s": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Nav / head unit: 1980s boom stereo",
+   "value": 400
+  },
+  "slotType": "gps",
+  "controller": [
+   [
+    "fileName"
+   ],
+   [
+    "beamNavigator"
+   ]
+  ],
+  "flexbodies": [
+   [
+    "mesh",
+    "[group]:",
+    "nonFlexMaterials"
+   ],
+   [
+    "suctionmount",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gpsholder",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gps",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ]
+  ],
+  "glowMap": {
+   "screen_gps": {
+    "simpleFunction": {
+     "ignitionLevel": 0.1,
+     "lowhighbeam": 1
+    },
+    "off": "screen_off",
+    "on": "screen_gps",
+    "on_intense": "screen_gps_dim"
+   }
+  }
+ },
+ "spotifycar_nav_cd90s": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Nav / head unit: 1990s CD head unit",
+   "value": 400
+  },
+  "slotType": "gps",
+  "controller": [
+   [
+    "fileName"
+   ],
+   [
+    "beamNavigator"
+   ]
+  ],
+  "flexbodies": [
+   [
+    "mesh",
+    "[group]:",
+    "nonFlexMaterials"
+   ],
+   [
+    "suctionmount",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gpsholder",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gps",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ]
+  ],
+  "glowMap": {
+   "screen_gps": {
+    "simpleFunction": {
+     "ignitionLevel": 0.1,
+     "lowhighbeam": 1
+    },
+    "off": "screen_off",
+    "on": "screen_gps",
+    "on_intense": "screen_gps_dim"
+   }
+  }
+ },
+ "spotifycar_nav_cannon90s": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Nav / head unit: 1990s bass cannon",
+   "value": 400
+  },
+  "slotType": "gps",
+  "controller": [
+   [
+    "fileName"
+   ],
+   [
+    "beamNavigator"
+   ]
+  ],
+  "flexbodies": [
+   [
+    "mesh",
+    "[group]:",
+    "nonFlexMaterials"
+   ],
+   [
+    "suctionmount",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gpsholder",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gps",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ]
+  ],
+  "glowMap": {
+   "screen_gps": {
+    "simpleFunction": {
+     "ignitionLevel": 0.1,
+     "lowhighbeam": 1
+    },
+    "off": "screen_off",
+    "on": "screen_gps",
+    "on_intense": "screen_gps_dim"
+   }
+  }
+ },
+ "spotifycar_nav_flat00s": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Nav / head unit: 2000s aftermarket flat",
+   "value": 400
+  },
+  "slotType": "gps",
+  "controller": [
+   [
+    "fileName"
+   ],
+   [
+    "beamNavigator"
+   ]
+  ],
+  "flexbodies": [
+   [
+    "mesh",
+    "[group]:",
+    "nonFlexMaterials"
+   ],
+   [
+    "suctionmount",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gpsholder",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gps",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ]
+  ],
+  "glowMap": {
+   "screen_gps": {
+    "simpleFunction": {
+     "ignitionLevel": 0.1,
+     "lowhighbeam": 1
+    },
+    "off": "screen_off",
+    "on": "screen_gps",
+    "on_intense": "screen_gps_dim"
+   }
+  }
+ },
+ "spotifycar_nav_vee00s": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Nav / head unit: 2000s V-shaped loud",
+   "value": 400
+  },
+  "slotType": "gps",
+  "controller": [
+   [
+    "fileName"
+   ],
+   [
+    "beamNavigator"
+   ]
+  ],
+  "flexbodies": [
+   [
+    "mesh",
+    "[group]:",
+    "nonFlexMaterials"
+   ],
+   [
+    "suctionmount",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gpsholder",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gps",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ]
+  ],
+  "glowMap": {
+   "screen_gps": {
+    "simpleFunction": {
+     "ignitionLevel": 0.1,
+     "lowhighbeam": 1
+    },
+    "off": "screen_off",
+    "on": "screen_gps",
+    "on_intense": "screen_gps_dim"
+   }
+  }
+ },
+ "spotifycar_nav_touch": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Nav / head unit: Modern touchscreen",
+   "value": 400
+  },
+  "slotType": "gps",
+  "controller": [
+   [
+    "fileName"
+   ],
+   [
+    "beamNavigator"
+   ]
+  ],
+  "flexbodies": [
+   [
+    "mesh",
+    "[group]:",
+    "nonFlexMaterials"
+   ],
+   [
+    "suctionmount",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gpsholder",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gps",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ]
+  ],
+  "glowMap": {
+   "screen_gps": {
+    "simpleFunction": {
+     "ignitionLevel": 0.1,
+     "lowhighbeam": 1
+    },
+    "off": "screen_off",
+    "on": "screen_gps",
+    "on_intense": "screen_gps_dim"
+   }
+  }
+ },
+ "spotifycar_nav_audiophile": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Nav / head unit: Audiophile reference",
+   "value": 400
+  },
+  "slotType": "gps",
+  "controller": [
+   [
+    "fileName"
+   ],
+   [
+    "beamNavigator"
+   ]
+  ],
+  "flexbodies": [
+   [
+    "mesh",
+    "[group]:",
+    "nonFlexMaterials"
+   ],
+   [
+    "suctionmount",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gpsholder",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gps",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ]
+  ],
+  "glowMap": {
+   "screen_gps": {
+    "simpleFunction": {
+     "ignitionLevel": 0.1,
+     "lowhighbeam": 1
+    },
+    "off": "screen_off",
+    "on": "screen_gps",
+    "on_intense": "screen_gps_dim"
+   }
+  }
+ },
+ "spotifycar_nav_studio": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Nav / head unit: Studio monitor",
+   "value": 400
+  },
+  "slotType": "gps",
+  "controller": [
+   [
+    "fileName"
+   ],
+   [
+    "beamNavigator"
+   ]
+  ],
+  "flexbodies": [
+   [
+    "mesh",
+    "[group]:",
+    "nonFlexMaterials"
+   ],
+   [
+    "suctionmount",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gpsholder",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gps",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ]
+  ],
+  "glowMap": {
+   "screen_gps": {
+    "simpleFunction": {
+     "ignitionLevel": 0.1,
+     "lowhighbeam": 1
+    },
+    "off": "screen_off",
+    "on": "screen_gps",
+    "on_intense": "screen_gps_dim"
+   }
+  }
+ },
+ "spotifycar_nav_concert": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Nav / head unit: Concert hall",
+   "value": 400
+  },
+  "slotType": "gps",
+  "controller": [
+   [
+    "fileName"
+   ],
+   [
+    "beamNavigator"
+   ]
+  ],
+  "flexbodies": [
+   [
+    "mesh",
+    "[group]:",
+    "nonFlexMaterials"
+   ],
+   [
+    "suctionmount",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gpsholder",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gps",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ]
+  ],
+  "glowMap": {
+   "screen_gps": {
+    "simpleFunction": {
+     "ignitionLevel": 0.1,
+     "lowhighbeam": 1
+    },
+    "off": "screen_off",
+    "on": "screen_gps",
+    "on_intense": "screen_gps_dim"
+   }
+  }
+ },
+ "spotifycar_nav_club": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Nav / head unit: Club PA",
+   "value": 400
+  },
+  "slotType": "gps",
+  "controller": [
+   [
+    "fileName"
+   ],
+   [
+    "beamNavigator"
+   ]
+  ],
+  "flexbodies": [
+   [
+    "mesh",
+    "[group]:",
+    "nonFlexMaterials"
+   ],
+   [
+    "suctionmount",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gpsholder",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gps",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ]
+  ],
+  "glowMap": {
+   "screen_gps": {
+    "simpleFunction": {
+     "ignitionLevel": 0.1,
+     "lowhighbeam": 1
+    },
+    "off": "screen_off",
+    "on": "screen_gps",
+    "on_intense": "screen_gps_dim"
+   }
+  }
+ },
+ "spotifycar_nav_bright": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Nav / head unit: Bright and crisp",
+   "value": 400
+  },
+  "slotType": "gps",
+  "controller": [
+   [
+    "fileName"
+   ],
+   [
+    "beamNavigator"
+   ]
+  ],
+  "flexbodies": [
+   [
+    "mesh",
+    "[group]:",
+    "nonFlexMaterials"
+   ],
+   [
+    "suctionmount",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gpsholder",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gps",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ]
+  ],
+  "glowMap": {
+   "screen_gps": {
+    "simpleFunction": {
+     "ignitionLevel": 0.1,
+     "lowhighbeam": 1
+    },
+    "off": "screen_off",
+    "on": "screen_gps",
+    "on_intense": "screen_gps_dim"
+   }
+  }
+ },
+ "spotifycar_nav_warm": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Nav / head unit: Warm and smooth",
+   "value": 400
+  },
+  "slotType": "gps",
+  "controller": [
+   [
+    "fileName"
+   ],
+   [
+    "beamNavigator"
+   ]
+  ],
+  "flexbodies": [
+   [
+    "mesh",
+    "[group]:",
+    "nonFlexMaterials"
+   ],
+   [
+    "suctionmount",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gpsholder",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gps",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ]
+  ],
+  "glowMap": {
+   "screen_gps": {
+    "simpleFunction": {
+     "ignitionLevel": 0.1,
+     "lowhighbeam": 1
+    },
+    "off": "screen_off",
+    "on": "screen_gps",
+    "on_intense": "screen_gps_dim"
+   }
+  }
+ },
+ "spotifycar_nav_vocal": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Nav / head unit: Vocal boost",
+   "value": 400
+  },
+  "slotType": "gps",
+  "controller": [
+   [
+    "fileName"
+   ],
+   [
+    "beamNavigator"
+   ]
+  ],
+  "flexbodies": [
+   [
+    "mesh",
+    "[group]:",
+    "nonFlexMaterials"
+   ],
+   [
+    "suctionmount",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gpsholder",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gps",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ]
+  ],
+  "glowMap": {
+   "screen_gps": {
+    "simpleFunction": {
+     "ignitionLevel": 0.1,
+     "lowhighbeam": 1
+    },
+    "off": "screen_off",
+    "on": "screen_gps",
+    "on_intense": "screen_gps_dim"
+   }
+  }
+ },
+ "spotifycar_nav_speech": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Nav / head unit: Podcast and speech",
+   "value": 400
+  },
+  "slotType": "gps",
+  "controller": [
+   [
+    "fileName"
+   ],
+   [
+    "beamNavigator"
+   ]
+  ],
+  "flexbodies": [
+   [
+    "mesh",
+    "[group]:",
+    "nonFlexMaterials"
+   ],
+   [
+    "suctionmount",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gpsholder",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gps",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ]
+  ],
+  "glowMap": {
+   "screen_gps": {
+    "simpleFunction": {
+     "ignitionLevel": 0.1,
+     "lowhighbeam": 1
+    },
+    "off": "screen_off",
+    "on": "screen_gps",
+    "on_intense": "screen_gps_dim"
+   }
+  }
+ },
+ "spotifycar_nav_loudness": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Nav / head unit: Loudness contour",
+   "value": 400
+  },
+  "slotType": "gps",
+  "controller": [
+   [
+    "fileName"
+   ],
+   [
+    "beamNavigator"
+   ]
+  ],
+  "flexbodies": [
+   [
+    "mesh",
+    "[group]:",
+    "nonFlexMaterials"
+   ],
+   [
+    "suctionmount",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gpsholder",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gps",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ]
+  ],
+  "glowMap": {
+   "screen_gps": {
+    "simpleFunction": {
+     "ignitionLevel": 0.1,
+     "lowhighbeam": 1
+    },
+    "off": "screen_off",
+    "on": "screen_gps",
+    "on_intense": "screen_gps_dim"
+   }
+  }
+ },
+ "spotifycar_nav_lofi": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Nav / head unit: Lo-fi radio",
+   "value": 400
+  },
+  "slotType": "gps",
+  "controller": [
+   [
+    "fileName"
+   ],
+   [
+    "beamNavigator"
+   ]
+  ],
+  "flexbodies": [
+   [
+    "mesh",
+    "[group]:",
+    "nonFlexMaterials"
+   ],
+   [
+    "suctionmount",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gpsholder",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gps",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ]
+  ],
+  "glowMap": {
+   "screen_gps": {
+    "simpleFunction": {
+     "ignitionLevel": 0.1,
+     "lowhighbeam": 1
+    },
+    "off": "screen_off",
+    "on": "screen_gps",
+    "on_intense": "screen_gps_dim"
+   }
+  }
+ },
+ "spotifycar_nav_cb": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Nav / head unit: CB radio",
+   "value": 400
+  },
+  "slotType": "gps",
+  "controller": [
+   [
+    "fileName"
+   ],
+   [
+    "beamNavigator"
+   ]
+  ],
+  "flexbodies": [
+   [
+    "mesh",
+    "[group]:",
+    "nonFlexMaterials"
+   ],
+   [
+    "suctionmount",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gpsholder",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gps",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ]
+  ],
+  "glowMap": {
+   "screen_gps": {
+    "simpleFunction": {
+     "ignitionLevel": 0.1,
+     "lowhighbeam": 1
+    },
+    "off": "screen_off",
+    "on": "screen_gps",
+    "on_intense": "screen_gps_dim"
+   }
+  }
+ },
+ "spotifycar_nav_scanner": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Nav / head unit: Police scanner",
+   "value": 400
+  },
+  "slotType": "gps",
+  "controller": [
+   [
+    "fileName"
+   ],
+   [
+    "beamNavigator"
+   ]
+  ],
+  "flexbodies": [
+   [
+    "mesh",
+    "[group]:",
+    "nonFlexMaterials"
+   ],
+   [
+    "suctionmount",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gpsholder",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gps",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ]
+  ],
+  "glowMap": {
+   "screen_gps": {
+    "simpleFunction": {
+     "ignitionLevel": 0.1,
+     "lowhighbeam": 1
+    },
+    "off": "screen_off",
+    "on": "screen_gps",
+    "on_intense": "screen_gps_dim"
+   }
+  }
+ },
+ "spotifycar_nav_phone": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Nav / head unit: Telephone",
+   "value": 400
+  },
+  "slotType": "gps",
+  "controller": [
+   [
+    "fileName"
+   ],
+   [
+    "beamNavigator"
+   ]
+  ],
+  "flexbodies": [
+   [
+    "mesh",
+    "[group]:",
+    "nonFlexMaterials"
+   ],
+   [
+    "suctionmount",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gpsholder",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gps",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ]
+  ],
+  "glowMap": {
+   "screen_gps": {
+    "simpleFunction": {
+     "ignitionLevel": 0.1,
+     "lowhighbeam": 1
+    },
+    "off": "screen_off",
+    "on": "screen_gps",
+    "on_intense": "screen_gps_dim"
+   }
+  }
+ },
+ "spotifycar_nav_trunk": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Nav / head unit: Muffled trunk",
+   "value": 400
+  },
+  "slotType": "gps",
+  "controller": [
+   [
+    "fileName"
+   ],
+   [
+    "beamNavigator"
+   ]
+  ],
+  "flexbodies": [
+   [
+    "mesh",
+    "[group]:",
+    "nonFlexMaterials"
+   ],
+   [
+    "suctionmount",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gpsholder",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gps",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ]
+  ],
+  "glowMap": {
+   "screen_gps": {
+    "simpleFunction": {
+     "ignitionLevel": 0.1,
+     "lowhighbeam": 1
+    },
+    "off": "screen_off",
+    "on": "screen_gps",
+    "on_intense": "screen_gps_dim"
+   }
+  }
+ },
+ "spotifycar_nav_underwater": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Nav / head unit: Underwater",
+   "value": 400
+  },
+  "slotType": "gps",
+  "controller": [
+   [
+    "fileName"
+   ],
+   [
+    "beamNavigator"
+   ]
+  ],
+  "flexbodies": [
+   [
+    "mesh",
+    "[group]:",
+    "nonFlexMaterials"
+   ],
+   [
+    "suctionmount",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gpsholder",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gps",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ]
+  ],
+  "glowMap": {
+   "screen_gps": {
+    "simpleFunction": {
+     "ignitionLevel": 0.1,
+     "lowhighbeam": 1
+    },
+    "off": "screen_off",
+    "on": "screen_gps",
+    "on_intense": "screen_gps_dim"
+   }
+  }
+ },
+ "spotifycar_nav_megaphone": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Nav / head unit: Megaphone",
+   "value": 400
+  },
+  "slotType": "gps",
+  "controller": [
+   [
+    "fileName"
+   ],
+   [
+    "beamNavigator"
+   ]
+  ],
+  "flexbodies": [
+   [
+    "mesh",
+    "[group]:",
+    "nonFlexMaterials"
+   ],
+   [
+    "suctionmount",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gpsholder",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gps",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ]
+  ],
+  "glowMap": {
+   "screen_gps": {
+    "simpleFunction": {
+     "ignitionLevel": 0.1,
+     "lowhighbeam": 1
+    },
+    "off": "screen_off",
+    "on": "screen_gps",
+    "on_intense": "screen_gps_dim"
+   }
+  }
+ },
+ "spotifycar_nav_tinny": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Nav / head unit: Tinny laptop speaker",
+   "value": 400
+  },
+  "slotType": "gps",
+  "controller": [
+   [
+    "fileName"
+   ],
+   [
+    "beamNavigator"
+   ]
+  ],
+  "flexbodies": [
+   [
+    "mesh",
+    "[group]:",
+    "nonFlexMaterials"
+   ],
+   [
+    "suctionmount",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gpsholder",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gps",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ]
+  ],
+  "glowMap": {
+   "screen_gps": {
+    "simpleFunction": {
+     "ignitionLevel": 0.1,
+     "lowhighbeam": 1
+    },
+    "off": "screen_off",
+    "on": "screen_gps",
+    "on_intense": "screen_gps_dim"
+   }
+  }
+ },
+ "spotifycar_nav_truckstop": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Nav / head unit: Truck-stop AM",
+   "value": 400
+  },
+  "slotType": "gps",
+  "controller": [
+   [
+    "fileName"
+   ],
+   [
+    "beamNavigator"
+   ]
+  ],
+  "flexbodies": [
+   [
+    "mesh",
+    "[group]:",
+    "nonFlexMaterials"
+   ],
+   [
+    "suctionmount",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gpsholder",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gps",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ]
+  ],
+  "glowMap": {
+   "screen_gps": {
+    "simpleFunction": {
+     "ignitionLevel": 0.1,
+     "lowhighbeam": 1
+    },
+    "off": "screen_off",
+    "on": "screen_gps",
+    "on_intense": "screen_gps_dim"
+   }
+  }
+ },
+ "spotifycar_nav_rally": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Nav / head unit: Rally comms",
+   "value": 400
+  },
+  "slotType": "gps",
+  "controller": [
+   [
+    "fileName"
+   ],
+   [
+    "beamNavigator"
+   ]
+  ],
+  "flexbodies": [
+   [
+    "mesh",
+    "[group]:",
+    "nonFlexMaterials"
+   ],
+   [
+    "suctionmount",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gpsholder",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gps",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ]
+  ],
+  "glowMap": {
+   "screen_gps": {
+    "simpleFunction": {
+     "ignitionLevel": 0.1,
+     "lowhighbeam": 1
+    },
+    "off": "screen_off",
+    "on": "screen_gps",
+    "on_intense": "screen_gps_dim"
+   }
+  }
+ },
+ "spotifycar_nav_sportscar": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Nav / head unit: Sports car, mids cut",
+   "value": 400
+  },
+  "slotType": "gps",
+  "controller": [
+   [
+    "fileName"
+   ],
+   [
+    "beamNavigator"
+   ]
+  ],
+  "flexbodies": [
+   [
+    "mesh",
+    "[group]:",
+    "nonFlexMaterials"
+   ],
+   [
+    "suctionmount",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gpsholder",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gps",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ]
+  ],
+  "glowMap": {
+   "screen_gps": {
+    "simpleFunction": {
+     "ignitionLevel": 0.1,
+     "lowhighbeam": 1
+    },
+    "off": "screen_off",
+    "on": "screen_gps",
+    "on_intense": "screen_gps_dim"
+   }
+  }
+ },
+ "spotifycar_nav_lounge": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Nav / head unit: Luxury lounge",
+   "value": 400
+  },
+  "slotType": "gps",
+  "controller": [
+   [
+    "fileName"
+   ],
+   [
+    "beamNavigator"
+   ]
+  ],
+  "flexbodies": [
+   [
+    "mesh",
+    "[group]:",
+    "nonFlexMaterials"
+   ],
+   [
+    "suctionmount",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gpsholder",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gps",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ]
+  ],
+  "glowMap": {
+   "screen_gps": {
+    "simpleFunction": {
+     "ignitionLevel": 0.1,
+     "lowhighbeam": 1
+    },
+    "off": "screen_off",
+    "on": "screen_gps",
+    "on_intense": "screen_gps_dim"
+   }
+  }
+ },
+ "spotifycar_nav_lowrider": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Nav / head unit: Low-rider thump",
+   "value": 400
+  },
+  "slotType": "gps",
+  "controller": [
+   [
+    "fileName"
+   ],
+   [
+    "beamNavigator"
+   ]
+  ],
+  "flexbodies": [
+   [
+    "mesh",
+    "[group]:",
+    "nonFlexMaterials"
+   ],
+   [
+    "suctionmount",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gpsholder",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gps",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ]
+  ],
+  "glowMap": {
+   "screen_gps": {
+    "simpleFunction": {
+     "ignitionLevel": 0.1,
+     "lowhighbeam": 1
+    },
+    "off": "screen_off",
+    "on": "screen_gps",
+    "on_intense": "screen_gps_dim"
+   }
+  }
+ },
+ "spotifycar_nav_spl": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Nav / head unit: Competition SPL",
+   "value": 400
+  },
+  "slotType": "gps",
+  "controller": [
+   [
+    "fileName"
+   ],
+   [
+    "beamNavigator"
+   ]
+  ],
+  "flexbodies": [
+   [
+    "mesh",
+    "[group]:",
+    "nonFlexMaterials"
+   ],
+   [
+    "suctionmount",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gpsholder",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gps",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ]
+  ],
+  "glowMap": {
+   "screen_gps": {
+    "simpleFunction": {
+     "ignitionLevel": 0.1,
+     "lowhighbeam": 1
+    },
+    "off": "screen_off",
+    "on": "screen_gps",
+    "on_intense": "screen_gps_dim"
+   }
+  }
+ },
+ "spotifycar_nav_dusty80s": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Nav / head unit: Dusty 80s unit",
+   "value": 400
+  },
+  "slotType": "gps",
+  "controller": [
+   [
+    "fileName"
+   ],
+   [
+    "beamNavigator"
+   ]
+  ],
+  "flexbodies": [
+   [
+    "mesh",
+    "[group]:",
+    "nonFlexMaterials"
+   ],
+   [
+    "suctionmount",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gpsholder",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gps",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ]
+  ],
+  "glowMap": {
+   "screen_gps": {
+    "simpleFunction": {
+     "ignitionLevel": 0.1,
+     "lowhighbeam": 1
+    },
+    "off": "screen_off",
+    "on": "screen_gps",
+    "on_intense": "screen_gps_dim"
+   }
+  }
+ },
+ "spotifycar_nav_blown": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Nav / head unit: Blown speakers",
+   "value": 400
+  },
+  "slotType": "gps",
+  "controller": [
+   [
+    "fileName"
+   ],
+   [
+    "beamNavigator"
+   ]
+  ],
+  "flexbodies": [
+   [
+    "mesh",
+    "[group]:",
+    "nonFlexMaterials"
+   ],
+   [
+    "suctionmount",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gpsholder",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gps",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ]
+  ],
+  "glowMap": {
+   "screen_gps": {
+    "simpleFunction": {
+     "ignitionLevel": 0.1,
+     "lowhighbeam": 1
+    },
+    "off": "screen_off",
+    "on": "screen_gps",
+    "on_intense": "screen_gps_dim"
+   }
+  }
+ },
+ "spotifycar_nav_vinyl": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Nav / head unit: Vinyl warmth",
+   "value": 400
+  },
+  "slotType": "gps",
+  "controller": [
+   [
+    "fileName"
+   ],
+   [
+    "beamNavigator"
+   ]
+  ],
+  "flexbodies": [
+   [
+    "mesh",
+    "[group]:",
+    "nonFlexMaterials"
+   ],
+   [
+    "suctionmount",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gpsholder",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gps",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ]
+  ],
+  "glowMap": {
+   "screen_gps": {
+    "simpleFunction": {
+     "ignitionLevel": 0.1,
+     "lowhighbeam": 1
+    },
+    "off": "screen_off",
+    "on": "screen_gps",
+    "on_intense": "screen_gps_dim"
+   }
+  }
+ },
+ "spotifycar_nav_tubeamp": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Nav / head unit: Tube amp warm",
+   "value": 400
+  },
+  "slotType": "gps",
+  "controller": [
+   [
+    "fileName"
+   ],
+   [
+    "beamNavigator"
+   ]
+  ],
+  "flexbodies": [
+   [
+    "mesh",
+    "[group]:",
+    "nonFlexMaterials"
+   ],
+   [
+    "suctionmount",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gpsholder",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gps",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ]
+  ],
+  "glowMap": {
+   "screen_gps": {
+    "simpleFunction": {
+     "ignitionLevel": 0.1,
+     "lowhighbeam": 1
+    },
+    "off": "screen_off",
+    "on": "screen_gps",
+    "on_intense": "screen_gps_dim"
+   }
+  }
+ },
+ "spotifycar_nav_digital": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Nav / head unit: Digital crisp",
+   "value": 400
+  },
+  "slotType": "gps",
+  "controller": [
+   [
+    "fileName"
+   ],
+   [
+    "beamNavigator"
+   ]
+  ],
+  "flexbodies": [
+   [
+    "mesh",
+    "[group]:",
+    "nonFlexMaterials"
+   ],
+   [
+    "suctionmount",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gpsholder",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gps",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ]
+  ],
+  "glowMap": {
+   "screen_gps": {
+    "simpleFunction": {
+     "ignitionLevel": 0.1,
+     "lowhighbeam": 1
+    },
+    "off": "screen_off",
+    "on": "screen_gps",
+    "on_intense": "screen_gps_dim"
+   }
+  }
+ },
+ "spotifycar_nav_space": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Nav / head unit: Space-age",
+   "value": 400
+  },
+  "slotType": "gps",
+  "controller": [
+   [
+    "fileName"
+   ],
+   [
+    "beamNavigator"
+   ]
+  ],
+  "flexbodies": [
+   [
+    "mesh",
+    "[group]:",
+    "nonFlexMaterials"
+   ],
+   [
+    "suctionmount",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gpsholder",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gps",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ]
+  ],
+  "glowMap": {
+   "screen_gps": {
+    "simpleFunction": {
+     "ignitionLevel": 0.1,
+     "lowhighbeam": 1
+    },
+    "off": "screen_off",
+    "on": "screen_gps",
+    "on_intense": "screen_gps_dim"
+   }
+  }
+ },
+ "spotifycar_nav_arcade": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Nav / head unit: Arcade cabinet",
+   "value": 400
+  },
+  "slotType": "gps",
+  "controller": [
+   [
+    "fileName"
+   ],
+   [
+    "beamNavigator"
+   ]
+  ],
+  "flexbodies": [
+   [
+    "mesh",
+    "[group]:",
+    "nonFlexMaterials"
+   ],
+   [
+    "suctionmount",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gpsholder",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gps",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ]
+  ],
+  "glowMap": {
+   "screen_gps": {
+    "simpleFunction": {
+     "ignitionLevel": 0.1,
+     "lowhighbeam": 1
+    },
+    "off": "screen_off",
+    "on": "screen_gps",
+    "on_intense": "screen_gps_dim"
+   }
+  }
+ },
+ "spotifycar_nav_synthwave": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Nav / head unit: Retro-future synthwave",
+   "value": 400
+  },
+  "slotType": "gps",
+  "controller": [
+   [
+    "fileName"
+   ],
+   [
+    "beamNavigator"
+   ]
+  ],
+  "flexbodies": [
+   [
+    "mesh",
+    "[group]:",
+    "nonFlexMaterials"
+   ],
+   [
+    "suctionmount",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gpsholder",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gps",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ]
+  ],
+  "glowMap": {
+   "screen_gps": {
+    "simpleFunction": {
+     "ignitionLevel": 0.1,
+     "lowhighbeam": 1
+    },
+    "off": "screen_off",
+    "on": "screen_gps",
+    "on_intense": "screen_gps_dim"
+   }
+  }
+ },
+ "spotifycar_nav_jukebox": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Nav / head unit: Mono jukebox",
+   "value": 400
+  },
+  "slotType": "gps",
+  "controller": [
+   [
+    "fileName"
+   ],
+   [
+    "beamNavigator"
+   ]
+  ],
+  "flexbodies": [
+   [
+    "mesh",
+    "[group]:",
+    "nonFlexMaterials"
+   ],
+   [
+    "suctionmount",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gpsholder",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gps",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ]
+  ],
+  "glowMap": {
+   "screen_gps": {
+    "simpleFunction": {
+     "ignitionLevel": 0.1,
+     "lowhighbeam": 1
+    },
+    "off": "screen_off",
+    "on": "screen_gps",
+    "on_intense": "screen_gps_dim"
+   }
+  }
+ },
+ "spotifycar_nav_fuzz": {
+  "information": {
+   "authors": "Spotify Car",
+   "name": "Nav / head unit: Fuzz box",
+   "value": 400
+  },
+  "slotType": "gps",
+  "controller": [
+   [
+    "fileName"
+   ],
+   [
+    "beamNavigator"
+   ]
+  ],
+  "flexbodies": [
+   [
+    "mesh",
+    "[group]:",
+    "nonFlexMaterials"
+   ],
+   [
+    "suctionmount",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gpsholder",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ],
+   [
+    "gps",
+    [
+     "gps"
+    ],
+    [],
+    {
+     "pos": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+     }
+    }
+   ]
+  ],
+  "glowMap": {
+   "screen_gps": {
+    "simpleFunction": {
+     "ignitionLevel": 0.1,
+     "lowhighbeam": 1
+    },
+    "off": "screen_off",
+    "on": "screen_gps",
+    "on_intense": "screen_gps_dim"
+   }
+  }
+ }
+}

@@ -40,6 +40,12 @@ local roomOn = true
 local bassLevel, lastKick = 2, 0
 local carOn, pausedByUs, autoPause, engTimer = nil, false, true, 0
 local lastDims = nil
+local lastCtrlAt = 0   -- last time the bridge said anything; it talks every second
+local lastMute, lastCmdAt, lastWhy = nil, -100, nil   -- see reconcile()
+local lastCab = ""
+local dims_open = nil   -- openings in camera space, filled by updateCabin
+local doorL, doorR, doorB = 0, 0, 0                  -- open doors (left, right, back)
+local partsSig, partsMode, partsTimer = nil, false, 0 -- speakers / head unit fitted as parts
 
 -- The page side: one hidden <audio> element fed by a MediaSource. Sent once and
 -- again if the page lost it (UI reload).
@@ -72,6 +78,18 @@ S.LAY={
  3:[S.Z,S.Z,S.Z,S.Z,[-0.6,0.1,1,0.55],[0.6,0.1,1,0.55]],
  4:[[-0.55,-0.1,-0.8,0.35],[0.55,-0.1,-0.8,0.35],[-0.75,-0.35,-0.1,0.25],[0.75,-0.35,-0.1,0.25],[-0.6,0.1,1,0.3],[0.6,0.1,1,0.3]],
  6:[[-0.3,0.2,0.15,0.5],[0.3,0.2,0.15,0.5],S.Z,S.Z,S.Z,S.Z]
+};
+S.dm=null;S.ol=0;S.or=0;S.ob=0;
+// speakers fitted as car parts: m = [FL,FR,RL,RR] true/false, null = use the speaker set's layout
+S.doorLay=function(){var m=S.dm,Z=S.Z;return [Z,Z,
+ m[0]?[-0.75,-0.35,-0.1,0.5]:Z,m[1]?[0.75,-0.35,-0.1,0.5]:Z,
+ m[2]?[-0.75,-0.35,0.55,0.45]:Z,m[3]?[0.75,-0.35,0.55,0.45]:Z];};
+S.doors=function(m){S.dm=m;S.place();};
+// open doors / tailgate: those walls stop holding the sound in
+S.open=function(l,r,b){
+ S.ol=l;S.or=r;S.ob=b;S.wl=Math.min(2,l+r+b);
+ if(S.sc){try{S.sc.setRoomProperties({width:S.dim[0],height:S.dim[1],depth:S.dim[2]},S.mats());}catch(e){err(e);}}
+ S.cabApply();
 };
 S.MAT={
  0:{left:'glass-thin',right:'glass-thin',front:'glass-thin',back:'glass-thin',down:'curtain-heavy',up:'acoustic-ceiling-tiles'},
@@ -130,12 +148,27 @@ S.build=function(){
   var sq=c.createBiquadFilter();sq.type='peaking';
   var sr=c.createBiquadFilter();sr.type='peaking';
   var ws2=c.createWaveShaper();
-  var dly=c.createDelay(0.6);
+  var dly=c.createDelay(2.0);
   var hs=c.createBiquadFilter();hs.type='highshelf';hs.frequency.value=4000;
   var mo=c.createGain();mo.channelCountMode='explicit';mo.channelInterpretation='speakers';mo.channelCount=2;
   var pan=c.createStereoPanner();
+  // outside path: the car as a real 3D source (HRTF), heard through its body
+  var inG=c.createGain();
+  var oBody=c.createBiquadFilter();oBody.type='lowpass';oBody.Q.value=0.6;oBody.channelCountMode='explicit';oBody.channelCount=1;
+  var oAir=c.createBiquadFilter();oAir.type='lowpass';oAir.frequency.value=18000;oAir.Q.value=0.5;
+  var mkPan=function(){var q=c.createPanner();q.panningModel='HRTF';q.distanceModel='inverse';q.refDistance=2.5;q.maxDistance=3000;q.rolloffFactor=1;return q;};
+  var oPan=mkPan();
+  var oBG=c.createGain();oBG.gain.value=0.3;
+  var oG=c.createGain();oG.gain.value=0;
+  // sound escaping through an open door / tailgate: its own source at that opening
+  var ops=[];
+  for(var q=0;q<3;q++){
+   var of=c.createBiquadFilter();of.type='lowpass';of.Q.value=0.5;of.frequency.value=16000;of.channelCountMode='explicit';of.channelCount=1;
+   var op=mkPan(),og=c.createGain();og.gain.value=0;
+   ops.push({f:of,p:op,g:og});
+  }
   var g=c.createGain();
-  src.connect(hp);hp.connect(ls);ls.connect(md);md.connect(lp);lp.connect(ws);ws.connect(cm);cm.connect(sh);sh.connect(sl);sl.connect(sq);sq.connect(sr);sr.connect(ws2);ws2.connect(mo);
+  src.connect(hp);hp.connect(ls);ls.connect(md);md.connect(lp);lp.connect(ws);ws.connect(cm);cm.connect(sh);sh.connect(sl);sl.connect(sq);sq.connect(sr);sr.connect(ws2);ws2.connect(dly);dly.connect(mo);
   var nb=c.createBuffer(1,c.sampleRate*2,c.sampleRate),d=nb.getChannelData(0);
   for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1;
   var ns=c.createBufferSource();ns.buffer=nb;ns.loop=true;
@@ -156,8 +189,8 @@ S.build=function(){
   }
   if(!S.sim){mo.connect(pan);}
   var lim=c.createDynamicsCompressor();lim.threshold.value=-11;lim.knee.value=0;lim.ratio.value=20;lim.attack.value=0.003;lim.release.value=0.15;
-  pan.connect(dly);dly.connect(hs);hs.connect(g);g.connect(lim);lim.connect(c.destination);
-  S.lim=lim;S.sr=sr;S.ws2=ws2;S.dly=dly;S.hs=hs;S.sh=sh;S.sl=sl;S.sq=sq;S.hp=hp;S.ls=ls;S.md=md;S.lp=lp;S.ws=ws;S.cm=cm;S.mo=mo;S.g=g;S.ng=ng;S.pan=pan;
+  pan.connect(inG);inG.connect(hs);mo.connect(oBody);oBody.connect(oAir);oAir.connect(oPan);oPan.connect(oBG);oBG.connect(oG);ops.forEach(function(e){mo.connect(e.f);e.f.connect(e.p);e.p.connect(e.g);e.g.connect(oG);});oG.connect(hs);hs.connect(g);g.connect(lim);lim.connect(c.destination);
+  S.inG=inG;S.oBody=oBody;S.oAir=oAir;S.oPan=oPan;S.oG=oG;S.oBG=oBG;S.ops=ops;S.lim=lim;S.sr=sr;S.ws2=ws2;S.dly=dly;S.hs=hs;S.sh=sh;S.sl=sl;S.sq=sq;S.hp=hp;S.ls=ls;S.md=md;S.lp=lp;S.ws=ws;S.cm=cm;S.mo=mo;S.g=g;S.ng=ng;S.pan=pan;
   try{
    var bl=c.createBiquadFilter();bl.type='lowpass';bl.frequency.value=120;
    var an=c.createAnalyser();an.fftSize=1024;src.connect(bl);bl.connect(an);
@@ -180,13 +213,14 @@ S.useRoom=function(on){
 };
 S.mats=function(){
  var m=S.MAT[S.mat]||S.MAT[0],o={};for(var k in m)o[k]=m[k];
- if(S.wl>=1)o.left='transparent';
- if(S.wl>=2)o.right='transparent';
+ if(S.ol)o.left='transparent';
+ if(S.or)o.right='transparent';
+ if(S.ob)o.back='transparent';
  return o;
 };
 S.place=function(){
  if(!S.sc||!S.spk)return;
- var L=S.LAY[S.layId]||S.LAY[0],f=[S.dim[0]/1.5,S.dim[1]/1.15,S.dim[2]/2.4];
+ var L=S.dm?S.doorLay():(S.LAY[S.layId]||S.LAY[0]),f=[S.dim[0]/1.5,S.dim[1]/1.15,S.dim[2]/2.4];
  for(var k=0;k<6;k++){var e=L[k];S.spk[k].setPosition(e[0]*f[0],e[1]*f[1],e[2]*f[2]);S.spk[k].setGain(e[3]*S.layGain);}
 };
 S.room=function(w,h,d){
@@ -228,20 +262,49 @@ S.radio=function(id){
  S.ng.gain.setTargetAtTime(p.ns,t,0.1);
  S.cabApply();
 };
-S.o=0;S.gn=1;S.pn=0;S.dd=0;S.sv=0;
-S.cab=function(o,gn,pn,dd,sv){
- S.o=o;S.gn=gn;S.pn=pn;S.dd=dd;S.sv=sv;S.cabApply();
+S.o=0;S.sv=0;S.px=0;S.py=0;S.pz=-1;S.dist=0;S.opn=[[0,0,-1,1],[0,0,-1,1],[0,0,-1,1]];
+// o: 0 = in the car, 1 = outside.  x,y,z: car centre relative to your ears (x right,
+// y up, z behind).  d: metres, for Doppler (0 in the car).  L/R/B: each opening
+// (left doors, right doors, tailgate) as x,y,z + v = how much you can "see" it (0..1).
+S.cab=function(o,x,y,z,d,sv,lx,ly,lz,lv,rx,ry,rz,rv,bx,by,bz,bv){
+ S.o=o;S.px=x;S.py=y;S.pz=z;S.dist=d;S.sv=sv;
+ if(lx!==undefined)S.opn=[[lx,ly,lz,lv],[rx,ry,rz,rv],[bx,by,bz,bv]];
+ S.cabApply();
+};
+S.setPos=function(pn,x,y,z,tt){
+ if(pn.positionX){pn.positionX.linearRampToValueAtTime(x,tt);pn.positionY.linearRampToValueAtTime(y,tt);pn.positionZ.linearRampToValueAtTime(z,tt);}
+ else pn.setPosition(x,y,z);
 };
 S.cabApply=function(){
- if(!S.ctx||!S.lp)return;
+ if(!S.ctx||!S.lp||!S.oPan)return;
  var D=window._spcData;var p=(D&&D.rmap&&D.rmap[S.cur])||S.P[S.cur]||S.P.stock,t=S.ctx.currentTime;
- var lv=S.wl,oe=S.o*(1-0.3*lv),sv=S.sv;
- S.lp.frequency.setTargetAtTime(Math.max(250,p.lp*Math.pow(0.09,oe)),t,0.12);
- S.ls.gain.setTargetAtTime(p.lg*(1-0.8*oe)+4*sv-1.5*lv,t,0.12);
+ var o=S.o,sv=S.sv*(1-o),tt=t+0.11,air=Math.max(2500,19000-S.dist*70);
+ // inside: the head unit's own tone + louder/brighter with road noise at speed
+ S.lp.frequency.setTargetAtTime(p.lp,t,0.12);
+ S.ls.gain.setTargetAtTime(p.lg+4*sv,t,0.12);
  S.hs.gain.setTargetAtTime(3*sv,t,0.2);
- S.g.gain.setTargetAtTime(S.gn*(1+0.35*sv),t,0.12);
- S.dly.delayTime.setTargetAtTime(Math.min(0.5,S.dd),t,0.15);
- if(S.pan)S.pan.pan.setTargetAtTime(Math.max(-1,Math.min(1,S.pn*S.o)),t,0.12);
+ S.g.gain.setTargetAtTime(1+0.35*sv,t,0.12);
+ // inside <-> outside, equal-power crossfade
+ S.inG.gain.setTargetAtTime(Math.cos(o*Math.PI/2),t,0.08);
+ S.oG.gain.setTargetAtTime(Math.sin(o*Math.PI/2),t,0.08);
+ // closed body: only muffled bass gets through the panels
+ S.oBody.frequency.setTargetAtTime(380,t,0.1);
+ S.oAir.frequency.setTargetAtTime(air,t,0.2);
+ S.setPos(S.oPan,S.px,S.py,S.pz,tt);
+ // open doors / tailgate: full sound from the opening; if the car is between you
+ // and the opening it is quieter and duller (it has to get around the car)
+ var flags=[S.ol,S.or,S.ob];
+ for(var k=0;k<3;k++){
+  var e=S.ops[k],q=S.opn[k],v=Math.max(0,Math.min(1,q[3]));
+  e.g.gain.setTargetAtTime(flags[k]?(0.25+0.75*v):0,t,0.1);
+  e.f.frequency.setTargetAtTime(Math.min(air,700+15300*v*v),t,0.1);
+  S.setPos(e.p,q[0],q[1],q[2],tt);
+ }
+ // Doppler: delay = distance / speed of sound, ramped between updates so the
+ // pitch glides (f' = f*c/(c+dr/dt)) instead of stepping
+ var dt=S.dly.delayTime;dt.cancelScheduledValues(t);dt.setValueAtTime(dt.value,t);
+ dt.linearRampToValueAtTime(Math.min(1.9,S.dist/343),tt);
+ if(S.pan)S.pan.pan.setTargetAtTime(0,t,0.12);
 };
 S.load=function(cb){
  var n=2,done=function(){if(--n===0)cb();};
@@ -398,7 +461,8 @@ local function checkCar()
   local key = playerCar()
   if not key or key == curCar then return end
   curCar = key
-  carOn, pausedByUs = nil, false
+  carOn = nil   -- unknown until the new car reports; pausedByUs is kept so music still resumes
+  partsSig = nil
   local c = perCar[key]
   if c and validId(c.radio) and validId(c.speaker) then
     radio, speaker = c.radio, c.speaker
@@ -417,10 +481,14 @@ local function tryConnect()
   local c = open(CTRL_PORT)
   audio, ctrl = a, c
   state.online, state.streaming = true, true
+  lastCtrlAt = os.clock()
+  lastMute = nil  -- re-apply mute state on the fresh page stream
   js("window._spc.setVol(" .. string.format("%.3f", volume) .. ");window._spc.cur='" .. radio
      .. "';window._spc.curSp='" .. speaker .. "';window._spc.start();")
   lastO, lastG, lastP, lastDims, lastSv, lastDd = -1, -1, 99, nil, -1, -1
-  js("window._spc.win(" .. winLevel .. ");window._spc.roomOn=" .. tostring(roomOn) .. ";window._spc.bassOn=" .. tostring(bassLevel > 0) .. ";")
+  lastCab = ""
+  js("window._spc.open(" .. doorL .. "," .. doorR .. "," .. doorB .. ");window._spc.roomOn=" .. tostring(roomOn) .. ";window._spc.bassOn=true;")
+  partsSig = nil
   fails = 0
   log('I', 'spotifyCar', 'connected to the bridge')
   toast("Spotify Car: connected")
@@ -445,6 +513,7 @@ local function pumpCtrl()
   local data, err, part = ctrl:receive(2048)
   local got = data or part
   if got and #got > 0 then
+    lastCtrlAt = os.clock()
     ctrlBuf = ctrlBuf .. got
     local last
     for line in ctrlBuf:gmatch("[^\n]+\n") do last = line end
@@ -467,71 +536,211 @@ end
 -- Car-speaker feel: inside the car it sounds like a head unit (band-limited,
 -- bass-boosted). With the camera away from the car it gets muffled and quieter,
 -- like hearing it through the body from outside.
+local FREE_CAMS = {free = true, path = true, observer = true, cinematic = true}
+
+local function clamp01(x) return math.max(0, math.min(1, x)) end
+
+-- Where the music car is relative to the camera ("your ears").
+-- Driving it (any normal camera): inside sound, no Doppler.
+-- On foot, in another car or in free cam: the car is a 3D source out in the world,
+-- with distance, direction, body muffling and Doppler.
 local function updateCabin()
-  local ok, o, g, pn, dims, sv, dd = pcall(function()
+  local ok, o, x, y, z, d, dims, sv = pcall(function()
     local veh = musicVehicle()
     if not veh then return nil end
     local cam = getCameraPosition and getCameraPosition() or nil
     if not cam then return nil end
-    local pos
     local okb, c = pcall(function() return veh:getSpawnWorldOOBB():getCenter() end)
-    pos = okb and c or veh:getPosition()
+    local pos = okb and c or veh:getPosition()
     local dvec = pos - cam
     local d = dvec:length()
     local sv = 0
     local okv, vel = pcall(function() return veh:getVelocity():length() end)
-    if okv and vel then sv = math.max(0, math.min(1, (vel - 3) / 30)) end
-    -- Distance from the camera to the car's BODY (0 anywhere inside it), measured in
-    -- the car's own frame. The old version used the distance to the car's centre,
-    -- which grows whenever the camera lags or pulls back at speed.
-    local bd = 0
+    if okv and vel then sv = clamp01((vel - 3) / 30) end
+    -- distance from the camera to the car's body (0 anywhere inside it)
+    local bd = d
     pcall(function()
       local p0 = veh:getPosition()
       local fw, upv = veh:getDirectionVector(), veh:getDirectionVectorUp()
       local rt = fw:cross(upv)
       local rel = cam - p0
       local he = veh:getSpawnWorldOOBB():getHalfExtents()
-      local hw, hl, hh = math.min(he.x, he.y) + 0.4, math.max(he.x, he.y) + 1.2, he.z + 0.5
+      local hw, hl, hh = math.min(he.x, he.y) + 0.2, math.max(he.x, he.y) + 0.6, he.z + 0.3
       local bx = math.max(0, math.abs(rel:dot(rt)) - hw)
       local by = math.max(0, math.abs(rel:dot(fw)) - hl)
       local bz = math.max(0, math.abs(rel:dot(upv)) - hh)
       bd = math.sqrt(bx * bx + by * by + bz * bz)
     end)
-    local out = math.max(0, math.min(1, bd / 5))
+    -- openings: left doors, right doors, tailgate, in world space, with the way
+    -- each one faces; "visibility" = are you on the side the opening faces
+    local openings = {}
+    pcall(function()
+      local fw, upv = veh:getDirectionVector(), veh:getDirectionVectorUp()
+      local rt = fw:cross(upv)
+      local he = veh:getSpawnWorldOOBB():getHalfExtents()
+      local hw, hl = math.min(he.x, he.y), math.max(he.x, he.y)
+      local spots = {{pos - rt * hw + fw * 0.2, -rt}, {pos + rt * hw + fw * 0.2, rt}, {pos - fw * hl, -fw}}
+      for i, sp in ipairs(spots) do
+        local v = cam - sp[1]
+        local len = v:length()
+        local cosang = len > 0.01 and v:dot(sp[2]) / len or 1
+        openings[i] = {sp[1] - cam, math.max(0, math.min(1, (cosang + 0.25) / 0.5))}
+      end
+    end)
     local cn = ""
     pcall(function() cn = tostring(core_camera.getActiveCamName() or "") end)
-    -- chase / orbit cameras trail and stretch with speed: never treat them as "far outside"
-    if cn == "orbit" or cn == "chase" or cn == "external" or cn == "relative" then out = math.min(out, 0.3) end
-    local far = math.max(0, math.min(1, (bd - 6) / 40))
-    local gain = (1 - 0.45 * out) * (1 - 0.7 * far)
-    -- which side of the camera the car is on, for panning from outside
-    local pan = 0
-    local okf, fwd = pcall(getCameraForward)
-    if okf and fwd and d > 0.01 then
+    local okp, pv = pcall(function() return be:getPlayerVehicle(0) end)
+    local driving = okp and pv ~= nil and pv:getID() == veh:getID() and not FREE_CAMS[cn]
+    local out = driving and 0 or clamp01((bd - 0.2) / 1.3)
+    -- car position in camera space for Web Audio (x right, y up, z behind)
+    local x, y, z = 0, 0, -1
+    local opx = {}
+    pcall(function()
+      local fwd = getCameraForward()
       local right = fwd:cross(vec3(0, 0, 1))
-      local rl = right:length()
-      if rl > 0.001 then pan = (dvec / d):dot(right / rl) end
-    end
-    -- cabin size from the car's bounding box (width, length, height)
+      if right:length() < 0.001 then right = vec3(1, 0, 0) end
+      right = right / right:length()
+      local up = right:cross(fwd)
+      x, y, z = dvec:dot(right), dvec:dot(up), -dvec:dot(fwd)
+      for i = 1, 3 do
+        local o = openings[i]
+        if o then opx[i] = {o[1]:dot(right), o[1]:dot(up), -o[1]:dot(fwd), o[2]} end
+      end
+    end)
+    dims_open = opx
     local dm
     local oko, he = pcall(function() return veh:getSpawnWorldOOBB():getHalfExtents() end)
     if oko and he then
-      local x, y, z = he.x * 2, he.y * 2, he.z * 2
-      local width, length = math.min(x, y), math.max(x, y)
-      dm = {width * 0.8, math.max(0.9, z * 0.62), length * 0.5}
+      local hx, hy, hz = he.x * 2, he.y * 2, he.z * 2
+      dm = {math.min(hx, hy) * 0.8, math.max(0.9, hz * 0.62), math.max(hx, hy) * 0.5}
     end
-    return out, gain, pan, dm, sv, bd / 343
+    return out, x, y, z, driving and 0 or d, dm, sv
   end)
+  local opx = dims_open or {}
   if not ok or o == nil then return end
-  if math.abs(o - lastO) > 0.02 or math.abs(g - lastG) > 0.02 or math.abs(pn - lastP) > 0.03
-      or math.abs(sv - lastSv) > 0.03 or math.abs(dd - lastDd) > 0.004 then
-    lastO, lastG, lastP, lastSv, lastDd = o, g, pn, sv, dd
-    js(string.format("window._spc.cab(%.3f,%.3f,%.3f,%.4f,%.3f);", o, g, pn, dd, sv))
+  local parts = {string.format("%.2f,%.2f,%.2f,%.2f,%.2f,%.2f", o, x, y, z, d, sv)}
+  for i = 1, 3 do
+    local q = opx[i] or {0, 0, -1, 1}
+    parts[#parts + 1] = string.format("%.1f,%.1f,%.1f,%.2f", q[1], q[2], q[3], q[4])
+  end
+  local msg = "window._spc.cab(" .. table.concat(parts, ",") .. ");"
+  if msg ~= lastCab then
+    lastCab = msg
+    js(msg)
   end
   if dims and (not lastDims or math.abs(dims[1] - lastDims[1]) + math.abs(dims[3] - lastDims[3]) > 0.1) then
     lastDims = dims
     js(string.format("window._spc.room(%.2f,%.2f,%.2f);", dims[1], dims[2], dims[3]))
   end
+end
+
+-- ----- when the music should play -----
+-- One rule, checked twice a second, instead of reacting to single events:
+-- music plays only while you are in a map (not the main menu or a loading screen),
+-- the game is not paused, and (with "pause with the car" on) the car is switched on.
+-- Leaving those states mutes the car at once and pauses Spotify; coming back
+-- resumes it, but only if this mod paused it. A pause you did yourself is left alone.
+
+local function inGame()
+  local ok, lvl = pcall(function() return getCurrentLevelIdentifier and getCurrentLevelIdentifier() end)
+  if not ok or not lvl or lvl == "" then return false end
+  local okv, v = pcall(function() return be:getPlayerVehicle(0) end)
+  return okv and v ~= nil
+end
+
+local function gamePaused()
+  local ok, p = pcall(function()
+    if simTimeAuthority and simTimeAuthority.getPause then return simTimeAuthority.getPause() end
+    if bullettime and bullettime.getPause then return bullettime.getPause() end
+    return false
+  end)
+  return ok and p == true
+end
+
+local function holdReason()
+  if not inGame() then return "menu" end
+  if autoPause and carOn == false then return "car off" end
+  return nil
+end
+
+-- Speakers and head unit fitted in the Parts Selector (door panel / dashboard
+-- "Spotify" variants). When a car has them they decide the sound; otherwise the
+-- keyboard choice for that car is used.
+local POS_IDX = {FL = 1, FR = 2, RL = 3, RR = 4}
+
+local function readParts(veh)
+  local ok, vd = pcall(function() return core_vehicle_manager.getVehicleData(veh:getID()) end)
+  local apd = ok and vd and vd.vdata and vd.vdata.activePartsData
+  if type(apd) ~= "table" then return nil end
+  local rid, mask, types, any = nil, {false, false, false, false}, {}, false
+  for name in pairs(apd) do
+    if type(name) == "string" and name:sub(1, 11) == "spotifycar_" then
+      local r = name:match("^spotifycar_radio_(.+)$") or name:match("^spotifycar_nav_(.+)$")
+      if r then rid = r end
+      local pos, t = name:match("^spotifycar_spk_(%u%u)_(.+)$")
+      if pos and POS_IDX[pos] then mask[POS_IDX[pos]] = true; types[pos] = t; any = true end
+    end
+  end
+  if not rid and not any then return nil end
+  local t = types.FL or types.FR or types.RL or types.RR or "coax65"
+  return {radio = validId(rid) and rid or "stock", speaker = t .. "_doors", mask = mask}
+end
+
+local function updateParts()
+  local veh = musicVehicle()
+  if not veh then return end
+  local p = readParts(veh)
+  local sig = p and (p.radio .. "|" .. p.speaker .. "|" .. tostring(p.mask[1]) .. tostring(p.mask[2])
+                     .. tostring(p.mask[3]) .. tostring(p.mask[4])) or "none"
+  if sig == partsSig then return end
+  local first = partsSig == nil
+  partsSig = sig
+  if p then
+    partsMode = true
+    radio, speaker = p.radio, p.speaker
+    js(string.format("window._spc.speaker('%s');window._spc.radio('%s');window._spc.doors([%s,%s,%s,%s]);",
+      speaker, radio, tostring(p.mask[1]), tostring(p.mask[2]), tostring(p.mask[3]), tostring(p.mask[4])))
+    local n = 0
+    for i = 1, 4 do if p.mask[i] then n = n + 1 end end
+    if not first or n == 0 then
+      toast(n == 0 and "No door speakers fitted: add them in the Parts Selector"
+            or string.format("Car audio: %d door speaker%s", n, n == 1 and "" or "s"))
+    end
+  elseif partsMode then
+    partsMode = false
+    js("window._spc.doors(null);")
+    local c = curCar and perCar[curCar]
+    if c and validId(c.radio) and validId(c.speaker) then radio, speaker = c.radio, c.speaker end
+    js("window._spc.speaker('" .. speaker .. "');window._spc.radio('" .. radio .. "');")
+  end
+end
+
+local function reconcile()
+  local why = holdReason()
+  local mute = why ~= nil
+  if mute ~= lastMute then
+    lastMute = mute
+    js("window._spc&&window._spc.setVol(" .. (mute and "0" or string.format("%.3f", volume)) .. ");")
+  end
+  if not ctrl then return end
+  local now = os.clock()
+  if now - lastCmdAt < 2.5 then return end  -- let the bridge report the new state first
+  if why then
+    if state.playing then
+      pcall(function() ctrl:send("playpause\n") end)
+      pausedByUs, lastCmdAt = true, now
+      if why ~= "menu" and why ~= lastWhy then toast("Music paused (" .. why .. ")") end
+    end
+  elseif pausedByUs then
+    if state.playing then
+      pausedByUs = false          -- you already pressed play yourself
+    else
+      pcall(function() ctrl:send("playpause\n") end)
+      pausedByUs, lastCmdAt = false, now
+      if lastWhy and lastWhy ~= "menu" then toast("Music resumed") end
+    end
+  end
+  lastWhy = why
 end
 
 function M.onUpdate(dtReal)
@@ -551,6 +760,21 @@ function M.onUpdate(dtReal)
     return
   end
   pumpCtrl()
+  -- A bridge that was killed or restarted can leave a dead connection that never
+  -- reports an error. The bridge talks every second, so silence means it is gone:
+  -- drop the connection and the retry logic reconnects to the new bridge.
+  if ctrl and os.clock() - lastCtrlAt > 6 then
+    log('W', 'spotifyCar', 'bridge silent, reconnecting')
+    closeAll()
+    sinceTry = math.huge
+    fails = 0
+    return
+  end
+  partsTimer = partsTimer + dtReal
+  if partsTimer >= 1 then
+    partsTimer = 0
+    pcall(updateParts)
+  end
   camTimer = camTimer + dtReal
   if camTimer >= 0.1 then
     camTimer = 0
@@ -560,12 +784,25 @@ function M.onUpdate(dtReal)
   engTimer = engTimer + dtReal
   if engTimer >= 0.5 then
     engTimer = 0
+    reconcile()
     local veh = musicVehicle()
     if veh then
       pcall(function()
         veh:queueLuaCommand([==[
           local e = electrics.values
-          obj:queueGameEngineLua('extensions.spotifyCar.onEngine(' .. tostring(e.ignitionLevel or 2) .. ',' .. tostring(e.engineRunning or 0) .. ')')
+          local l, r, b = 0, 0, 0
+          for k, val in pairs(e) do
+            if type(k) == 'string' and val == 1 and k:sub(-12) == '_notAttached' then
+              local s = k:lower()
+              if s:find('tailgate') or s:find('trunk') or s:find('hatch') or s:find('reardoor') then b = 1
+              elseif s:find('door') then
+                if s:find('_fl') or s:find('_rl') or s:find('doorfl') or s:find('doorrl') or s:find('_l_') or s:find('left') then l = 1
+                elseif s:find('_fr') or s:find('_rr') or s:find('doorfr') or s:find('doorrr') or s:find('_r_') or s:find('right') then r = 1
+                else b = 1 end
+              end
+            end
+          end
+          obj:queueGameEngineLua('extensions.spotifyCar.onEngine(' .. tostring(e.ignitionLevel or 2) .. ',' .. tostring(e.engineRunning or 0) .. ',' .. l .. ',' .. r .. ',' .. b .. ')')
         ]==])
       end)
     end
@@ -600,25 +837,13 @@ local function sendCmd(cmd)
   pcall(function() ctrl:send(cmd .. "\n") end)
 end
 
--- Called by the car itself (see onUpdate). Ignition off pauses the music, ignition
--- back on resumes it, but only if this mod was the one that paused it.
-function M.onEngine(ign, run)
-  local on = (tonumber(ign) or 2) >= 1 or (tonumber(run) or 0) > 0
-  if on == carOn then return end
-  carOn = on
-  if not autoPause or not ctrl then return end
-  if not on then
-    if state.playing then
-      pcall(function() ctrl:send("playpause\n") end)
-      pausedByUs = true
-      toast("Car off: music paused")
-    end
-  elseif pausedByUs then
-    pausedByUs = false
-    if not state.playing then
-      pcall(function() ctrl:send("playpause\n") end)
-      toast("Car on: music resumed")
-    end
+-- Called by the car itself (see onUpdate): ignition 1 (accessory) and up counts as on.
+function M.onEngine(ign, run, l, r, b)
+  carOn = (tonumber(ign) or 2) >= 1 or (tonumber(run) or 0) > 0
+  l, r, b = tonumber(l) or 0, tonumber(r) or 0, tonumber(b) or 0
+  if l ~= doorL or r ~= doorR or b ~= doorB then
+    doorL, doorR, doorB = l, r, b
+    if state.streaming then js(string.format("window._spc.open(%d,%d,%d);", l, r, b)) end
   end
 end
 
@@ -643,6 +868,10 @@ function M.nudgeVolume(d)
 end
 
 function M.stepRadio(d)
+  if partsMode then
+    toast("This car has Spotify parts fitted: change them in the Parts Selector")
+    return
+  end
   local n = #lists.radios
   local i = (indexOf(lists.radios, radio) - 1 + d) % n + 1
   radio = lists.radios[i].id
@@ -652,21 +881,16 @@ function M.stepRadio(d)
 end
 
 function M.stepSpeaker(d)
+  if partsMode then
+    toast("This car has Spotify parts fitted: change them in the Parts Selector")
+    return
+  end
   local n = #lists.speakers
   local i = (indexOf(lists.speakers, speaker) - 1 + d) % n + 1
   speaker = lists.speakers[i].id
   if state.streaming then js("window._spc.speaker('" .. speaker .. "');") end
   remember()
   toast(string.format("Speakers %d/%d: %s", i, n, lists.speakers[i].name))
-end
-
-local WIN_NAMES = {[0] = "closed", [1] = "driver side open", [2] = "both sides open"}
-
-function M.cycleWindows()
-  winLevel = (winLevel + 1) % 3
-  if state.streaming then js("window._spc.win(" .. winLevel .. ");") end
-  save()
-  toast("Windows: " .. WIN_NAMES[winLevel])
 end
 
 function M.toggleRoom()
@@ -676,38 +900,46 @@ function M.toggleRoom()
   toast(roomOn and "Cabin simulation: on" or "Cabin simulation: off (plain speakers)")
 end
 
-local BASS_NAMES = {[0] = "off", [1] = "light", [2] = "medium", [3] = "heavy"}
-local BASS_MUL = {[0] = 0, [1] = 0.5, [2] = 1, [3] = 1.8}
+-- How hard bass rocks the car depends on the fitted speakers (subwoofers most).
+local BASS_BY_TYPE = {subcombo = 1.8, horn = 1.0, monitor = 1.0, comp = 0.9, ribbon = 0.7,
+                      oval69 = 1.0, coax65 = 0.8, paper4 = 0.5, factory = 0.5, fullrange = 0.6}
 local kickSign = 1
-
-function M.cycleBass()
-  bassLevel = (bassLevel + 1) % 4
-  if state.streaming then js("window._spc.bassOn=" .. tostring(bassLevel > 0) .. ";") end
-  save()
-  toast("Bass shake: " .. BASS_NAMES[bassLevel])
-end
 
 -- Called by the page about 20 times a second while the music has bass:
 -- level 0..1 is the sustained low end, beat 0..1 is a fresh kick drum / bass hit.
 -- It nudges the car's reference node with a small velocity (a few cm/s), so the
 -- suspension makes it rock. Capped, rate limited, and only while the car is on.
 function M.onBass(level, beat)
-  if bassLevel == 0 or carOn == false then return end
+  if carOn == false or lastMute then return end
   local now = os.clock()
-  if now - lastKick < 0.04 then return end
+  if now - lastKick < 0.07 then return end
   lastKick = now
   local veh = musicVehicle()
   if not veh then return end
-  local mul = BASS_MUL[bassLevel] or 1
-  local dv = math.min(0.35, (0.035 * (tonumber(level) or 0) + 0.14 * (tonumber(beat) or 0)) * mul)
-  if dv < 0.01 then return end
+  local mul = BASS_BY_TYPE[(speaker or ""):match("^(%w+)") or ""] or 0.8
+  local dz = math.min(0.2, (0.02 * (tonumber(level) or 0) + 0.09 * (tonumber(beat) or 0)) * mul)
+  if dz < 0.008 then return end
   kickSign = -kickSign
-  local side = dv * 0.45 * kickSign
+  local roll = dz * 0.5 * kickSign
   pcall(function()
     veh:queueLuaCommand(string.format([==[
-      local r = obj:getDirectionVector():cross(obj:getDirectionVectorUp())
-      obj:applyClusterVelocityScaleAdd(v.data.refNodes[0].ref, 1, r.x * %.4f, r.y * %.4f, %.4f + r.z * %.4f)
-    ]==], side, side, dv, side))
+      if not spcKick then
+        local list = {}
+        for _, n in pairs(v.data.nodes) do
+          local m = obj:getNodeMass(n.cid) or 0
+          if m > 0 then list[#list + 1] = {n.cid, m, (n.pos and n.pos.x or 0) >= 0 and 1 or -1} end
+        end
+        -- velocity change dz (m/s, up) plus a small left/right roll, applied over 50 ms
+        spcKick = function(dz, roll)
+          local up = obj:getDirectionVectorUp()
+          for i = 1, #list do
+            local e = list[i]
+            obj:applyForceVectorTime(e[1], up * (e[2] * (dz + roll * e[3]) / 0.05), 0.05)
+          end
+        end
+      end
+      pcall(spcKick, %.4f, %.4f)
+    ]==], dz, roll))
   end)
 end
 

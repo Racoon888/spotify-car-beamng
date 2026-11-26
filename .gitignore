@@ -5,3 +5,6 @@ updates/
 *.spec
 __pycache__/
 
+# generated from the installed game by tools/gen_parts.py (BeamNG data)
+mod/vehicles/*
+!mod/vehicles/common/

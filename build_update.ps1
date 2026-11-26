@@ -8,7 +8,9 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $py = 'C:\Users\Racoon\.agent-reach-venv\Scripts\python.exe'
 
-# 1. stamp version, rebuild both exes
+# 1. stamp version, rebuild the exes
+$lsrc = Join-Path $root 'spotify_launcher.py'
+(Get-Content $lsrc -Raw) -replace 'APP_VERSION = "[^"]*"', "APP_VERSION = `"$Version`"" | Set-Content $lsrc -Encoding utf8 -NoNewline
 $src = Join-Path $root 'spotify_bridge.py'
 (Get-Content $src -Raw) -replace 'VERSION = "[^"]*"', "VERSION = `"$Version`"" | Set-Content $src -Encoding utf8 -NoNewline
 Push-Location (Join-Path $root 'build_tmp')
@@ -17,7 +19,7 @@ $ErrorActionPreference = 'Continue'   # PyInstaller logs to stderr; judge by exi
 if ($LASTEXITCODE -ne 0) { throw 'bridge build failed' }
 & $py -m PyInstaller --noconfirm --onefile --console   --name SpotifyCarSetup  --collect-all soundcard --distpath ..\dist --workpath wk2 --specpath . ..\spotify_bridge.py *> $null
 if ($LASTEXITCODE -ne 0) { throw 'setup build failed' }
-& $py -m PyInstaller --noconfirm --onefile --noconsole --name SpotifyCarLauncher --icon ..\app.ico --hidden-import pystray._win32 --distpath ..\dist --workpath wk3 --specpath . ..\spotify_launcher.py *> $null
+& $py -m PyInstaller --noconfirm --onefile --noconsole --name SpotifyCarLauncher --icon ..\app.ico --hidden-import pystray._win32 --collect-all customtkinter --add-data "..\app.ico;." --distpath ..\dist --workpath wk3 --specpath . ..\spotify_launcher.py *> $null
 if ($LASTEXITCODE -ne 0) { throw 'launcher build failed' }
 $ErrorActionPreference = 'Stop'
 Pop-Location

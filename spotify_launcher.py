@@ -1,8 +1,8 @@
-"""
-Spotify Car - the app. A small window (and tray icon) that:
+﻿"""
+Spotify Car - the app. A window (and tray icon) that:
   * starts the bridge when BeamNG.drive opens and stops it when it closes,
   * launches BeamNG through Steam,
-  * shows what is going on (game, bridge, device, now playing),
+  * shows game / bridge / now-playing status live,
   * lets you pick the audio device and the options,
   * installs / repairs the mod and checks for updates.
 Starts with Windows (minimised to the tray) if you leave that option on.
@@ -10,6 +10,8 @@ Starts with Windows (minimised to the tray) if you leave that option on.
 import json
 import os
 import queue
+import random
+import shutil
 import socket
 import subprocess
 import sys
@@ -17,21 +19,24 @@ import threading
 import time
 import tkinter as tk
 import winreg
-from tkinter import messagebox, ttk
+from tkinter import messagebox
 
+import customtkinter as ctk
 import psutil
 
 try:
     import pystray
-    from PIL import Image, ImageDraw
 except Exception:  # tray is optional
     pystray = None
+from PIL import Image, ImageDraw
 
 APP = "Spotify Car"
+APP_VERSION = "1.3.0"
 DATA_DIR = os.path.join(os.environ.get("APPDATA", os.path.expanduser("~")), "SpotifyCar")
 CONFIG = os.path.join(DATA_DIR, "config.json")
 LOGFILE = os.path.join(DATA_DIR, "launcher.log")
 HERE = os.path.dirname(sys.executable if getattr(sys, "frozen", False) else os.path.abspath(__file__))
+RES = getattr(sys, "_MEIPASS", HERE)
 BRIDGE = os.path.join(HERE, "SpotifyCarBridge.exe")
 CLI = os.path.join(HERE, "SpotifyCarSetup.exe")  # console build: used for --list / --check-update
 MODZIP = os.path.join(HERE, "spotify_car.zip")
@@ -39,6 +44,12 @@ GAMES = ("beamng.drive", "beamng.tech")
 LOCK_PORT = 8497
 RUN_KEY = r"Software\Microsoft\Windows\CurrentVersion\Run"
 NOWIN = 0x08000000
+
+# palette
+BG, CARD, EDGE = "#0d0f14", "#161a22", "#232836"
+TXT, MUTED = "#e9ecf3", "#8a93a8"
+ACC, ACC_HI = "#2ee59d", "#5df0b8"
+WARN, OFF, BAD = "#f5a524", "#4a5164", "#ff5d6c"
 
 
 # ---------------------------------------------------------------- helpers
@@ -127,26 +138,80 @@ def mods_dir():
 
 
 def bridge_status():
-    """(now playing text or None) from the bridge's control port, quickly."""
+    """(title, playing) from the bridge's control port, or (None, False)."""
     try:
         with socket.create_connection(("127.0.0.1", 8498), timeout=1) as s:
             s.settimeout(2)
-            data = s.recv(1024).decode("utf8", "ignore").split("\n")[0]
-            t = json.loads(data)
-            return t.get("title") or "Spotify not open", bool(t.get("playing"))
+            t = json.loads(s.recv(1024).decode("utf8", "ignore").split("\n")[0])
+            return t.get("title") or "", bool(t.get("playing"))
     except Exception:
         return None, False
+
+
+def make_icon(size):
+    s = size * 4
+    im = Image.new("RGBA", (s, s), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse((s * .03, s * .03, s * .97, s * .97), fill=(46, 229, 157, 255))
+    for i, h in enumerate((.26, .46, .34)):
+        x = s * (.27 + i * .17)
+        d.rounded_rectangle((x, s * .69 - s * h, x + s * .11, s * .69), radius=s * .04, fill=(13, 15, 20, 255))
+    return im.resize((size, size), Image.LANCZOS)
+
+
+# ---------------------------------------------------------------- widgets
+class Dot(tk.Canvas):
+    def __init__(self, master, **kw):
+        super().__init__(master, width=14, height=14, bg=CARD, highlightthickness=0, **kw)
+        self.o = self.create_oval(3, 3, 11, 11, fill=OFF, outline="")
+
+    def set(self, color):
+        self.itemconfig(self.o, fill=color)
+
+
+class Eq(tk.Canvas):
+    """Little equaliser that dances while music plays."""
+    N, W, GAP, H = 7, 5, 4, 34
+
+    def __init__(self, master):
+        w = self.N * self.W + (self.N - 1) * self.GAP
+        super().__init__(master, width=w, height=self.H, bg=CARD, highlightthickness=0)
+        self.bars = [self.create_rectangle(0, 0, 0, 0, fill=ACC, outline="") for _ in range(self.N)]
+        self.h = [4.0] * self.N
+        self.active = False
+        self.step()
+
+    def step(self):
+        for i, b in enumerate(self.bars):
+            target = random.uniform(6, self.H) if self.active else (8, 14, 10, 18, 10, 14, 8)[i]
+            self.h[i] += (target - self.h[i]) * (0.45 if self.active else 0.25)
+            x = i * (self.W + self.GAP)
+            self.coords(b, x, self.H - self.h[i], x + self.W, self.H)
+            self.itemconfig(b, fill=ACC if self.active else OFF)
+        self.after(110, self.step)
+
+
+def card(master, **kw):
+    return ctk.CTkFrame(master, fg_color=CARD, corner_radius=14, border_width=1, border_color=EDGE, **kw)
 
 
 # ---------------------------------------------------------------- app
 class App:
     def __init__(self, minimized):
+        ctk.set_appearance_mode("dark")
         self.q = queue.Queue()
-        self.root = tk.Tk()
+        self.root = ctk.CTk(fg_color=BG)
         self.root.title(APP)
-        self.root.geometry("470x470")
-        self.root.resizable(False, False)
+        # Fit the screen: never taller than the work area; content scrolls if needed.
+        sh = self.root.winfo_screenheight()
+        h = max(420, min(760, sh - 120))
+        self.root.geometry("540x%d" % h)
+        self.root.minsize(540, 420)
+        self.root.resizable(False, True)
         self.root.protocol("WM_DELETE_WINDOW", self.hide)
+        ico = os.path.join(RES, "app.ico")
+        if os.path.exists(ico):
+            self.root.after(250, lambda: self.root.iconbitmap(ico))
         self.started_by_us = False
         self.game_was_up = False
         self.icon = None
@@ -162,70 +227,122 @@ class App:
 
     # ---- UI
     def build_ui(self):
-        r = self.root
-        pad = {"padx": 14, "pady": 4}
-        ttk.Label(r, text=APP, font=("Segoe UI", 16, "bold")).pack(anchor="w", padx=14, pady=(12, 0))
-        ttk.Label(r, text="Your PC's Spotify in the BeamNG car speakers").pack(anchor="w", padx=14)
+        r = ctk.CTkScrollableFrame(self.root, fg_color=BG, scrollbar_button_color=EDGE,
+                                   scrollbar_button_hover_color=OFF)
+        r.pack(fill="both", expand=True)
+        W = {"padx": 20}
+        head = ctk.CTkFrame(r, fg_color="transparent")
+        head.pack(fill="x", padx=20, pady=(20, 6))
+        self.logo = ctk.CTkImage(make_icon(96), size=(44, 44))
+        ctk.CTkLabel(head, image=self.logo, text="").pack(side="left")
+        tbox = ctk.CTkFrame(head, fg_color="transparent")
+        tbox.pack(side="left", padx=12)
+        ctk.CTkLabel(tbox, text=APP, font=("Segoe UI Semibold", 22), text_color=TXT).pack(anchor="w")
+        ctk.CTkLabel(tbox, text="Your music, in your car's speakers", font=("Segoe UI", 12),
+                     text_color=MUTED).pack(anchor="w")
+        ctk.CTkLabel(head, text="v" + APP_VERSION, font=("Segoe UI", 11), text_color=MUTED,
+                     fg_color=CARD, corner_radius=8, width=54, height=24).pack(side="right")
 
-        box = ttk.LabelFrame(r, text="Status")
-        box.pack(fill="x", **pad)
-        self.v_game = tk.StringVar()
-        self.v_bridge = tk.StringVar()
-        self.v_song = tk.StringVar()
-        for v in (self.v_game, self.v_bridge, self.v_song):
-            ttk.Label(box, textvariable=v).pack(anchor="w", padx=10, pady=1)
+        # now playing
+        np = card(r)
+        np.pack(fill="x", pady=(10, 8), **W)
+        top = ctk.CTkFrame(np, fg_color="transparent")
+        top.pack(fill="x", padx=18, pady=(16, 4))
+        self.eq = Eq(top)
+        self.eq.pack(side="left")
+        self.v_state = ctk.CTkLabel(top, text="NOT CONNECTED", font=("Segoe UI Semibold", 11),
+                                    text_color=MUTED)
+        self.v_state.pack(side="left", padx=12)
+        self.v_song = ctk.CTkLabel(np, text="Waiting for BeamNG", font=("Segoe UI Semibold", 18),
+                                   text_color=TXT, anchor="w", justify="left", wraplength=420)
+        self.v_song.pack(fill="x", padx=18, pady=(2, 16))
 
-        row = ttk.Frame(r)
-        row.pack(fill="x", **pad)
-        ttk.Button(row, text="Launch BeamNG", command=self.launch).pack(side="left")
-        ttk.Button(row, text="Install / repair mod", command=self.install_mod).pack(side="left", padx=8)
-        ttk.Button(row, text="Check for updates", command=self.check_updates).pack(side="left")
+        # status row
+        st = card(r)
+        st.pack(fill="x", pady=8, **W)
+        self.dots = {}
+        self.vals = {}
+        for key, name in (("game", "BeamNG"), ("bridge", "Bridge"), ("spotify", "Spotify")):
+            f = ctk.CTkFrame(st, fg_color="transparent")
+            f.pack(side="left", expand=True, pady=12)
+            line = ctk.CTkFrame(f, fg_color="transparent")
+            line.pack()
+            d = Dot(line)
+            d.pack(side="left", padx=(0, 6))
+            ctk.CTkLabel(line, text=name, font=("Segoe UI Semibold", 13), text_color=TXT).pack(side="left")
+            v = ctk.CTkLabel(f, text="-", font=("Segoe UI", 11), text_color=MUTED)
+            v.pack()
+            self.dots[key], self.vals[key] = d, v
 
-        dev = ttk.LabelFrame(r, text="Spotify plays to (must not be your game's output)")
-        dev.pack(fill="x", **pad)
-        self.v_dev = tk.StringVar(value=load_cfg().get("device", ""))
-        self.cb = ttk.Combobox(dev, textvariable=self.v_dev, state="readonly", width=48)
-        self.cb.pack(side="left", padx=10, pady=8)
-        self.cb.bind("<<ComboboxSelected>>", lambda e: self.save_device())
-        ttk.Button(dev, text="Refresh", command=self.refresh_devices).pack(side="left")
+        # setup + launch
+        btns = ctk.CTkFrame(r, fg_color="transparent")
+        btns.pack(fill="x", pady=(8, 8), **W)
+        self.b_setup = ctk.CTkButton(btns, text="Setup", width=130, height=48, corner_radius=12,
+                                     font=("Segoe UI Semibold", 15), fg_color="#252b3c", hover_color="#2e3548",
+                                     text_color=TXT, border_width=1, border_color=ACC, command=self.setup)
+        self.b_setup.pack(side="left")
+        ctk.CTkButton(btns, text="Launch BeamNG", height=48, corner_radius=12, font=("Segoe UI Semibold", 15),
+                      fg_color=ACC, hover_color=ACC_HI, text_color="#06120d",
+                      command=self.launch).pack(side="left", fill="x", expand=True, padx=(10, 0))
 
-        opt = ttk.LabelFrame(r, text="Options")
-        opt.pack(fill="x", **pad)
+        # device
+        dv = card(r)
+        dv.pack(fill="x", pady=8, **W)
+        ctk.CTkLabel(dv, text="Spotify plays to", font=("Segoe UI Semibold", 13),
+                     text_color=TXT).pack(anchor="w", padx=18, pady=(14, 0))
+        self.v_hint = ctk.CTkLabel(dv, text="Pick a second output, not the one your game uses.",
+                                   font=("Segoe UI", 11), text_color=MUTED, anchor="w", wraplength=420, justify="left")
+        self.v_hint.pack(fill="x", padx=18)
+        row = ctk.CTkFrame(dv, fg_color="transparent")
+        row.pack(fill="x", padx=18, pady=(8, 16))
+        self.v_dev = ctk.StringVar(value=load_cfg().get("device") or "Loading...")
+        self.dd = ctk.CTkOptionMenu(row, variable=self.v_dev, values=[self.v_dev.get()], height=34,
+                                    corner_radius=9, fg_color="#1d2230", button_color="#252b3c",
+                                    button_hover_color="#2e3548", dropdown_fg_color="#1d2230",
+                                    dropdown_hover_color="#2e3548", text_color=TXT, font=("Segoe UI", 12),
+                                    dropdown_font=("Segoe UI", 12), command=lambda _v: self.save_device())
+        self.dd.pack(side="left", fill="x", expand=True)
+        ctk.CTkButton(row, text="Refresh", width=76, height=34, corner_radius=9, fg_color="#252b3c",
+                      hover_color="#2e3548", text_color=TXT, command=self.refresh_devices).pack(side="left", padx=(8, 0))
+
+        # options
+        op = card(r)
+        op.pack(fill="x", pady=8, **W)
         cfg = load_cfg()
-        self.o_auto = tk.BooleanVar(value=autostart_get())
-        self.o_stop = tk.BooleanVar(value=cfg.get("stop_with_game", True) is not False)
-        self.o_upd = tk.BooleanVar(value=cfg.get("auto_update", True) is not False)
-        ttk.Checkbutton(opt, text="Start with Windows (in the tray)", variable=self.o_auto,
-                        command=lambda: autostart_set(self.o_auto.get())).pack(anchor="w", padx=10, pady=2)
-        ttk.Checkbutton(opt, text="Stop the bridge when BeamNG closes", variable=self.o_stop,
-                        command=lambda: save_cfg(stop_with_game=self.o_stop.get())).pack(anchor="w", padx=10, pady=2)
-        ttk.Checkbutton(opt, text="Download updates automatically", variable=self.o_upd,
-                        command=lambda: save_cfg(auto_update=self.o_upd.get())).pack(anchor="w", padx=10, pady=2)
+        self.o_auto = ctk.BooleanVar(value=autostart_get())
+        self.o_stop = ctk.BooleanVar(value=cfg.get("stop_with_game", True) is not False)
+        self.o_upd = ctk.BooleanVar(value=cfg.get("auto_update", True) is not False)
+        for i, (txt, var, cmd) in enumerate((
+                ("Start with Windows (in the tray)", self.o_auto, lambda: autostart_set(self.o_auto.get())),
+                ("Stop the bridge when BeamNG closes", self.o_stop, lambda: save_cfg(stop_with_game=self.o_stop.get())),
+                ("Download updates automatically", self.o_upd, lambda: save_cfg(auto_update=self.o_upd.get())))):
+            ctk.CTkSwitch(op, text=txt, variable=var, command=cmd, progress_color=ACC, button_color="#cfd5e3",
+                          button_hover_color="#ffffff", fg_color=OFF, font=("Segoe UI", 12),
+                          text_color=TXT).pack(anchor="w", padx=18, pady=(14 if i == 0 else 6, 14 if i == 2 else 0))
 
-        row2 = ttk.Frame(r)
-        row2.pack(fill="x", **pad)
-        ttk.Button(row2, text="Open log", command=lambda: os.startfile(os.path.join(DATA_DIR, "bridge.log"))
-                   if os.path.exists(os.path.join(DATA_DIR, "bridge.log")) else None).pack(side="left")
-        ttk.Button(row2, text="Hide to tray" if pystray else "Minimise", command=self.hide).pack(side="left", padx=8)
-        ttk.Button(row2, text="Quit", command=self.quit).pack(side="right")
-        self.v_msg = tk.StringVar()
-        ttk.Label(r, textvariable=self.v_msg, foreground="#555", wraplength=440).pack(anchor="w", padx=14)
+        # actions
+        act = ctk.CTkFrame(r, fg_color="transparent")
+        act.pack(fill="x", pady=(8, 0), **W)
+        for txt, cmd in (("Check for updates", self.check_updates), ("Install / repair mod", self.install_mod),
+                         ("Open log", self.open_log)):
+            ctk.CTkButton(act, text=txt, height=34, corner_radius=9, fg_color="transparent", border_width=1,
+                          border_color=EDGE, hover_color=CARD, text_color=TXT, font=("Segoe UI", 12),
+                          command=cmd).pack(side="left", expand=True, fill="x", padx=3)
 
-    def msg(self, text):
-        self.v_msg.set(text)
+        self.v_msg = ctk.CTkLabel(r, text="", font=("Segoe UI", 11), text_color=MUTED, wraplength=450,
+                                  justify="left", anchor="w")
+        self.v_msg.pack(fill="x", padx=22, pady=(10, 0))
+
+    def msg(self, text, bad=False):
+        self.v_msg.configure(text=text, text_color=BAD if bad else MUTED)
 
     # ---- tray
     def make_tray(self):
-        img = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
-        d = ImageDraw.Draw(img)
-        d.ellipse((4, 4, 60, 60), fill=(29, 185, 84, 255))
-        for i, h in enumerate((18, 30, 22)):
-            d.rectangle((18 + i * 11, 44 - h, 25 + i * 11, 44), fill=(255, 255, 255, 255))
         menu = pystray.Menu(
             pystray.MenuItem("Open", lambda: self.q.put("show"), default=True),
             pystray.MenuItem("Launch BeamNG", lambda: self.q.put("launch")),
             pystray.MenuItem("Quit", lambda: self.q.put("quit")))
-        self.icon = pystray.Icon("spotifycar", img, APP, menu)
+        self.icon = pystray.Icon("spotifycar", make_icon(64), APP, menu)
         self.icon.run_detached()
 
     def hide(self):
@@ -254,7 +371,14 @@ class App:
             os.startfile("steam://rungameid/284160")  # BeamNG.drive on Steam
             self.msg("Starting BeamNG through Steam. The bridge starts by itself once the game is up.")
         except OSError as e:
-            self.msg("Could not start Steam: %s" % e)
+            self.msg("Could not start Steam: %s" % e, True)
+
+    def open_log(self):
+        p = os.path.join(DATA_DIR, "bridge.log")
+        if os.path.exists(p):
+            os.startfile(p)
+        else:
+            self.msg("No log yet. It appears after the bridge has run once.")
 
     def refresh_devices(self):
         def work():
@@ -273,36 +397,130 @@ class App:
 
     def save_device(self):
         save_cfg(device=self.v_dev.get())
-        self.msg("Saved. The bridge uses it right away. Set Spotify's output to it in Windows "
-                 "Settings > Sound > Volume mixer.")
+        self.msg("Saved. Now set Spotify's output to it: Windows Settings > Sound > Volume mixer.")
 
     def install_mod(self):
         d = mods_dir()
         if not d or not os.path.exists(MODZIP):
-            self.msg("Could not find the BeamNG user folder or the mod file. Start BeamNG once and retry.")
+            self.msg("Could not find the BeamNG user folder or the mod file. Start BeamNG once and retry.", True)
             return
         try:
             os.makedirs(d, exist_ok=True)
-            import shutil
             shutil.copyfile(MODZIP, os.path.join(d, "spotify_car.zip"))
             self.msg("Mod installed. Restart BeamNG if it was open.")
         except OSError as e:
-            self.msg("Could not copy the mod (is BeamNG using it? close it and retry): %s" % e)
+            self.msg("Could not copy the mod (close BeamNG and retry): %s" % e, True)
 
     def check_updates(self):
-        self.msg("Checking...")
+        self.msg("Checking for updates...")
 
         def work():
             out = run_hidden([CLI, "--check-update"], 120).strip().splitlines()
             last = out[-1] if out else "ERROR no answer"
             if last.startswith("UPDATE"):
-                m = "Update %s downloaded. It installs the next time the bridge starts (next BeamNG launch)." % last.split()[1]
+                self.q.put(("msg", "Update %s downloaded. It installs the next time the bridge starts "
+                                   "(next BeamNG launch)." % last.split()[1], False))
             elif last.startswith("UPTODATE"):
-                m = "You are up to date (%s)." % last.split()[1]
+                self.q.put(("msg", "You are up to date (%s)." % last.split()[1], False))
             else:
-                m = "Update check failed: %s" % last
-            self.q.put(("msg", m))
+                self.q.put(("msg", "Update check failed: %s" % last, True))
         threading.Thread(target=work, daemon=True).start()
+
+    # ---- one-click setup
+    def setup(self):
+        ok = messagebox.askyesno(
+            "Spotify Car setup",
+            "Setup will:\n\n"
+            "1. Install the Spotify Car mod into BeamNG.\n"
+            "2. Find a virtual audio cable. If there is none, download VB-Cable (free, by VB-Audio) "
+            "from vb-audio.com and install it. Windows will ask for admin permission.\n"
+            "3. Save that device for the bridge and turn on start-with-Windows.\n"
+            "4. Open the Windows sound page so you can point Spotify at the cable.\n\n"
+            "Continue?")
+        if not ok:
+            return
+        self.b_setup.configure(state="disabled", text="Working...")
+        threading.Thread(target=self._setup_work, daemon=True).start()
+
+    def _devices(self):
+        try:
+            return json.loads(run_hidden([CLI, "--list-ids"]).strip().splitlines()[-1])
+        except Exception:
+            return {"default": None, "devices": []}
+
+    def _virtual(self, info):
+        prefs = ("cable input", "vb-audio", "voicemeeter input", "steam streaming microphone",
+                 "steam streaming speakers", "virtual")
+        names = [d["name"] for d in info["devices"] if d["name"] != info.get("default")]
+        for p in prefs:
+            for n in names:
+                if p in n.lower():
+                    return n
+        return None
+
+    def _install_vbcable(self):
+        say = lambda m: self.q.put(("msg", m, False))
+        tmp = os.path.join(os.environ.get("TEMP", DATA_DIR), "SpotifyCar_vbcable")
+        shutil.rmtree(tmp, ignore_errors=True)
+        os.makedirs(tmp)
+        zp = os.path.join(tmp, "pack.zip")
+        say("Downloading VB-Cable from vb-audio.com...")
+        import urllib.request
+        import zipfile
+        req = urllib.request.Request("https://download.vb-audio.com/Download_CABLE/VBCABLE_Driver_Pack43.zip",
+                                     headers={"User-Agent": "SpotifyCar-setup"})
+        with urllib.request.urlopen(req, timeout=60) as r, open(zp, "wb") as f:
+            f.write(r.read(20 * 1024 * 1024))
+        with zipfile.ZipFile(zp) as z:
+            z.extractall(os.path.join(tmp, "x"))
+        exe = os.path.join(tmp, "x", "VBCABLE_Setup_x64.exe")
+        # Only run it if Windows says the file is signed by VB-Audio's author and unmodified.
+        sig = run_hidden(["powershell", "-NoProfile", "-Command",
+                          "$s=Get-AuthenticodeSignature '%s'; \"$($s.Status)|$($s.SignerCertificate.Subject)\"" % exe])
+        if not sig.startswith("Valid|") or "Vincent Burel" not in sig:
+            raise RuntimeError("VB-Cable installer signature check failed (%s)" % sig.strip())
+        say("Installing VB-Cable. Accept the Windows permission prompt...")
+        run_hidden(["powershell", "-NoProfile", "-Command",
+                    "Start-Process -FilePath '%s' -ArgumentList '-i','-h' -Verb RunAs -Wait" % exe], 300)
+        shutil.rmtree(tmp, ignore_errors=True)
+
+    def _setup_work(self):
+        say = lambda m, bad=False: self.q.put(("msg", m, bad))
+        try:
+            # 1. mod
+            d = mods_dir()
+            if d and os.path.exists(MODZIP):
+                os.makedirs(d, exist_ok=True)
+                try:
+                    shutil.copyfile(MODZIP, os.path.join(d, "spotify_car.zip"))
+                except OSError:
+                    pass  # in use by a running game: it is already installed
+            # 2. virtual device
+            say("Looking for a virtual audio cable...")
+            dev = self._virtual(self._devices())
+            if not dev:
+                self._install_vbcable()
+                for _ in range(10):
+                    time.sleep(2)
+                    dev = self._virtual(self._devices())
+                    if dev:
+                        break
+            if not dev:
+                say("VB-Cable was installed but Windows has not shown it yet. Restart Windows, "
+                    "then press Setup again.", True)
+                return
+            # 3. config
+            save_cfg(device=dev, stop_with_game=True)
+            autostart_set(True)
+            self.q.put(("setdev", dev))
+            # 4. Spotify output (Windows has no public API for this; open the page)
+            os.startfile("ms-settings:apps-volume")
+            say("Done. In the Windows page that just opened, set Spotify's Output to \"%s\". "
+                "Then press Launch BeamNG." % dev)
+        except Exception as e:
+            say("Setup stopped: %s" % e, True)
+        finally:
+            self.q.put(("setup_done",))
 
     # ---- background
     def watcher(self):
@@ -343,22 +561,49 @@ class App:
                 elif it == "quit":
                     self.quit()
                 elif it[0] == "devices":
-                    self.cb["values"] = it[1]
+                    names = it[1] or ["No other output device found"]
+                    self.dd.configure(values=names)
+                    cur = load_cfg().get("device", "")
+                    match = next((n for n in names if cur and cur.lower() in n.lower()), None)
+                    self.v_dev.set(match or "Choose a device")
                     if it[2]:
-                        self.msg("Your game plays on: %s (do not pick that one)" % it[2])
+                        self.v_hint.configure(text="Your game plays on %s. Pick a different output." % it[2])
                 elif it[0] == "msg":
-                    self.msg(it[1])
+                    self.msg(it[1], it[2])
+                elif it[0] == "setdev":
+                    self.v_dev.set(it[1])
+                    self.o_auto.set(True)
+                    self.o_stop.set(True)
+                    self.refresh_devices()
+                elif it[0] == "setup_done":
+                    self.b_setup.configure(state="normal", text="Setup")
         except queue.Empty:
             pass
         s = self.status
-        self.v_game.set("BeamNG:   " + ("running" if s["game"] else "not running"))
-        self.v_bridge.set("Bridge:     " + ("running" if s["bridge"] else
-                          ("waiting for BeamNG" if load_cfg().get("stop_with_game", True) is not False else "stopped")))
-        if s["bridge"]:
-            self.v_song.set("Spotify:   " + (("playing: " if s["playing"] else "paused: ") + s["title"]
-                                              if s["title"] else "not detected"))
+        stop = load_cfg().get("stop_with_game", True) is not False
+        self.dots["game"].set(ACC if s["game"] else OFF)
+        self.vals["game"].configure(text="running" if s["game"] else "not running")
+        self.dots["bridge"].set(ACC if s["bridge"] else (WARN if stop else OFF))
+        self.vals["bridge"].configure(text="running" if s["bridge"] else ("waits for BeamNG" if stop else "stopped"))
+        if s["bridge"] and s["title"] is not None:
+            sp_on = " - " in s["title"] or s["title"].lower().startswith("spotify")
+            self.dots["spotify"].set(ACC if s["playing"] else (WARN if sp_on else BAD))
+            self.vals["spotify"].configure(text="playing" if s["playing"] else ("paused" if sp_on else "not open"))
         else:
-            self.v_song.set("Spotify:   -")
+            self.dots["spotify"].set(OFF)
+            self.vals["spotify"].configure(text="-")
+        if s["bridge"] and s["playing"]:
+            self.eq.active = True
+            self.v_state.configure(text="NOW PLAYING", text_color=ACC)
+            self.v_song.configure(text=s["title"])
+        elif s["bridge"] and s["title"] is not None:
+            self.eq.active = False
+            self.v_state.configure(text="PAUSED", text_color=WARN)
+            self.v_song.configure(text=s["title"] or "Spotify is not open")
+        else:
+            self.eq.active = False
+            self.v_state.configure(text="NOT CONNECTED", text_color=MUTED)
+            self.v_song.configure(text="Open BeamNG to start the bridge" if not s["game"] else "Starting the bridge...")
         self.root.after(700, self.tick)
 
 
@@ -369,15 +614,13 @@ def main():
         lock.bind(("127.0.0.1", LOCK_PORT))
         lock.listen(2)
     except OSError:
-        # already running: ask it to show its window, then leave
-        try:
+        try:  # already running: ask it to show its window
             with socket.create_connection(("127.0.0.1", LOCK_PORT), timeout=1) as s:
                 s.sendall(b"show\n")
         except OSError:
             pass
         return
     app = App(minimized)
-    app.lock = lock
 
     def listen():
         while True:

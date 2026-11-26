@@ -42,7 +42,7 @@ import soundcard as sc
 
 warnings.filterwarnings("ignore", category=sc.SoundcardRuntimeWarning)
 
-VERSION = "1.2.0"
+VERSION = "1.3.0"
 # Where the updater looks for version.json (see build_update.ps1). Empty = updates
 # stay off until "update_url" is set in config.json. https only (http on localhost
 # is allowed for testing).
@@ -479,13 +479,17 @@ def main():
     ap.add_argument("--setup", action="store_true", help="choose the device interactively")
     ap.add_argument("--list", action="store_true", help="list output devices")
     ap.add_argument("--check-update", action="store_true", help="look for an update now and exit")
+    ap.add_argument("--list-ids", action="store_true", help="print output devices as JSON (name + endpoint id)")
     ap.add_argument("--device", help="part of the output device name (overrides config)")
     ap.add_argument("--bitrate", type=int, default=192)
     args = ap.parse_args()
 
     exe = os.path.splitext(os.path.basename(sys.executable if getattr(sys, "frozen", False) else sys.argv[0]))[0]
+    if args.list_ids:
+        print(json.dumps({"default": default_name(),
+                          "devices": [{"name": s.name, "id": s.id} for s in sc.all_speakers()]}))
+        return
     if args.check_update:
-        # No update_url set in config: say so instead of "up to date".
         try:
             v = check_update(load_config())
             print("UPDATE %s" % v if v else "UPTODATE %s" % VERSION)
