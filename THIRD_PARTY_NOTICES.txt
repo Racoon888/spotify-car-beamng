@@ -1,0 +1,15 @@
+Third-party components
+======================
+
+Resonance Audio Web SDK 1.0.0   (inside spotify_car.zip, ui/modules/spotifyCar)
+  Copyright Google LLC. Apache License 2.0. Licence text is in the mod:
+  ui/modules/spotifyCar/resonance-audio.LICENSE.txt
+
+LAME MP3 encoder, via the "lameenc" Python package   (inside the bridge exe)
+  LGPL-licensed. The encoder is a separate .pyd file next to the packed
+  program's libraries and can be replaced. Source: github.com/chrisstaite/lameenc
+  and lame.sourceforge.io
+
+SoundCard (BSD-3-Clause), NumPy (BSD-3-Clause), psutil (BSD-3-Clause), cffi
+(MIT), Python (PSF License), PyInstaller bootloader (GPLv2 with exception that
+allows use in non-GPL programs).

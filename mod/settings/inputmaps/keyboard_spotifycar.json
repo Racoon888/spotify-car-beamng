@@ -1,0 +1,18 @@
+{
+  "bindings":[
+    {"control":"shift g", "action":"spotify_car_playpause"},
+    {"control":"shift u", "action":"spotify_car_next"},
+    {"control":"shift y", "action":"spotify_car_prev"},
+    {"control":"shift 0", "action":"spotify_car_volume_up"},
+    {"control":"shift 9", "action":"spotify_car_volume_down"},
+    {"control":"shift o", "action":"spotify_car_radio_next"},
+    {"control":"shift k", "action":"spotify_car_radio_prev"},
+    {"control":"shift p", "action":"spotify_car_speaker_next"},
+    {"control":"shift l", "action":"spotify_car_speaker_prev"},
+    {"control":"shift i", "action":"spotify_car_toggle"},
+    {"control":"shift w", "action":"spotify_car_windows"},
+    {"control":"shift e", "action":"spotify_car_autopause"},
+    {"control":"shift r", "action":"spotify_car_room"},
+    {"control":"shift b", "action":"spotify_car_bass"}
+  ]
+}

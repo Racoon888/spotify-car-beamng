@@ -1,0 +1,7 @@
+dist/
+build_tmp/
+release/
+updates/
+*.spec
+__pycache__/
+

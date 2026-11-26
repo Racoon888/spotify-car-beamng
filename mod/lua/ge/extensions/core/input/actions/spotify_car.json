@@ -1,0 +1,16 @@
+{
+"spotify_car_playpause": {"cat":"gameplay", "order": 1, "ctx": "tlua", "onDown": "extensions.spotifyCar.playpause()", "title": "Spotify Car: play / pause", "desc": "Plays or pauses Spotify."},
+"spotify_car_next": {"cat":"gameplay", "order": 2, "ctx": "tlua", "onDown": "extensions.spotifyCar.next()", "title": "Spotify Car: next track", "desc": "Skips to the next song."},
+"spotify_car_prev": {"cat":"gameplay", "order": 3, "ctx": "tlua", "onDown": "extensions.spotifyCar.prev()", "title": "Spotify Car: previous track", "desc": "Goes back a song."},
+"spotify_car_volume_up": {"cat":"gameplay", "order": 4, "ctx": "tlua", "onDown": "extensions.spotifyCar.nudgeVolume(0.05)", "title": "Spotify Car: volume up", "desc": "Raises the volume by 5%."},
+"spotify_car_volume_down": {"cat":"gameplay", "order": 5, "ctx": "tlua", "onDown": "extensions.spotifyCar.nudgeVolume(-0.05)", "title": "Spotify Car: volume down", "desc": "Lowers the volume by 5%."},
+"spotify_car_radio_next": {"cat":"gameplay", "order": 6, "ctx": "tlua", "onDown": "extensions.spotifyCar.stepRadio(1)", "title": "Spotify Car: next radio", "desc": "Switches this car to the next of 50 radios."},
+"spotify_car_radio_prev": {"cat":"gameplay", "order": 7, "ctx": "tlua", "onDown": "extensions.spotifyCar.stepRadio(-1)", "title": "Spotify Car: previous radio", "desc": "Switches this car to the previous radio."},
+"spotify_car_speaker_next": {"cat":"gameplay", "order": 8, "ctx": "tlua", "onDown": "extensions.spotifyCar.stepSpeaker(1)", "title": "Spotify Car: next speakers", "desc": "Switches this car to the next of 50 speaker sets."},
+"spotify_car_speaker_prev": {"cat":"gameplay", "order": 9, "ctx": "tlua", "onDown": "extensions.spotifyCar.stepSpeaker(-1)", "title": "Spotify Car: previous speakers", "desc": "Switches this car to the previous speaker set."},
+"spotify_car_toggle": {"cat":"gameplay", "order": 10, "ctx": "tlua", "onDown": "extensions.spotifyCar.toggle()", "title": "Spotify Car: on / off", "desc": "Turns the Spotify Car sound on or off."},
+"spotify_car_windows": {"cat":"gameplay", "order": 11, "ctx": "tlua", "onDown": "extensions.spotifyCar.cycleWindows()", "title": "Spotify Car: windows open / closed", "desc": "Cycles the cabin between windows closed, driver side open and both sides open."},
+"spotify_car_autopause": {"cat":"gameplay", "order": 12, "ctx": "tlua", "onDown": "extensions.spotifyCar.toggleAutoPause()", "title": "Spotify Car: pause with the car on / off", "desc": "Turns on or off pausing the music when the car is switched off and resuming it when switched on."},
+"spotify_car_room": {"cat":"gameplay", "order": 13, "ctx": "tlua", "onDown": "extensions.spotifyCar.toggleRoom()", "title": "Spotify Car: cabin simulation on / off", "desc": "Turns the room simulation on or off. Off keeps the radio and speaker sound but skips the cabin reflections."},
+"spotify_car_bass": {"cat":"gameplay", "order": 14, "ctx": "tlua", "onDown": "extensions.spotifyCar.cycleBass()", "title": "Spotify Car: bass shake off / light / medium / heavy", "desc": "How hard the bass rocks the car."}
+}
